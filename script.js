@@ -1,3 +1,24 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// Cấu hình Firebase Web App (project: moc-shop-2311557828)
+const firebaseConfig = {
+  apiKey: "AIzaSyBQI7qbq5MaVmeIQ-X20RhX32QP5fRF4zs",
+  authDomain: "moc-shop-2311557828.firebaseapp.com",
+  projectId: "moc-shop-2311557828",
+  storageBucket: "moc-shop-2311557828.firebasestorage.app",
+  messagingSenderId: "796166456275",
+  appId: "1:796166456275:web:bba8dd167ebe8ad7de6526"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+
 // Khóa lưu giỏ hàng trong localStorage
 const CART_STORAGE_KEY = "moc_cafe_cart_v1";
 const SHIPPING_FEE = 25000;
@@ -246,14 +267,15 @@ closeCartBtn.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
 continueShoppingBtn.addEventListener("click", closeCart);
 
-// Xử lý đặt hàng COD
-checkoutForm.addEventListener("submit", (e) => {
+// Xử lý đặt hàng COD & lưu vào Cloud Firestore (collection "donhang")
+checkoutForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   formError.hidden = true;
 
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
+  const note = document.getElementById("customerNote").value.trim();
   const consent = document.getElementById("consentCheck").checked;
 
   if (!name) {
@@ -281,20 +303,73 @@ checkoutForm.addEventListener("submit", (e) => {
     return;
   }
 
-  const totalDisplay = totalText.textContent;
+  const orderItems = cart
+    .map((item) => {
+      const product = PRODUCTS.find((p) => p.id === item.id);
+      if (!product) return null;
+      return {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        qty: item.qty,
+        lineTotal: product.price * item.qty
+      };
+    })
+    .filter(Boolean);
+
+  if (orderItems.length === 0) {
+    formError.textContent = "Giỏ hàng đang trống, vui lòng chọn sản phẩm trước khi đặt hàng.";
+    formError.hidden = false;
+    return;
+  }
+
+  const subtotal = orderItems.reduce((sum, item) => sum + item.lineTotal, 0);
+  const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const total = subtotal + shippingFee;
+  const totalDisplay = formatVND(total);
   const orderCode = generateOrderCode();
 
-  // Xóa giỏ hàng sau khi đặt thành công
-  cart = [];
-  saveCart();
-  renderCart();
-  checkoutForm.reset();
+  const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Đang gửi đơn hàng...";
 
-  // Hiện thông báo cảm ơn + mã đơn
-  orderCodeText.textContent = orderCode;
-  orderSummaryText.textContent = `Người nhận: ${name} (${cleanPhone}) • Thanh toán COD: ${totalDisplay}`;
-  cartContent.hidden = true;
-  orderSuccessBox.hidden = false;
+  try {
+    await addDoc(collection(db, "donhang"), {
+      orderCode,
+      customerName: name,
+      customerPhone: cleanPhone,
+      customerAddress: address,
+      customerNote: note,
+      paymentMethod: "COD",
+      consentGiven: true,
+      items: orderItems,
+      subtotal,
+      shippingFee,
+      total,
+      createdAt: serverTimestamp()
+    });
+
+    // Xóa giỏ hàng sau khi ghi Firestore thành công
+    cart = [];
+    saveCart();
+    renderCart();
+    checkoutForm.reset();
+
+    // Hiện thông báo cảm ơn + mã đơn
+    orderCodeText.textContent = orderCode;
+    orderSummaryText.textContent = `Người nhận: ${name} (${cleanPhone}) • Thanh toán COD: ${totalDisplay}`;
+    cartContent.hidden = true;
+    orderSuccessBox.hidden = false;
+  } catch (err) {
+    console.error("Lỗi lưu đơn hàng lên Firestore:", err);
+    formError.textContent =
+      "Không thể gửi đơn hàng lên hệ thống. Vui lòng kiểm tra kết nối mạng và thử lại.";
+    formError.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
+  }
 });
 
 // Khởi chạy ban đầu

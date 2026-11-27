@@ -14,8 +14,9 @@ desktop.ini
 *.tmp
 ~$*
 
-# Tệp môi trường & khóa bí mật
+# Tệp môi trường, khóa bí mật & cấu hình local
 .env
 .env.*
 *.key
 *.pem
+.vercel
