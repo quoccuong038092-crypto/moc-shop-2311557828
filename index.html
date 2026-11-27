@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Café – Cà phê hạt & Dụng cụ pha chế tại TP.HCM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh thông báo luôn hiển thị -->
+  <div class="practice-bar" role="status">
+    <span>⚠️ Website thực hành – không bán hàng thật</span>
+  </div>
+
+  <!-- Đầu trang -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Trang chủ Mộc Café">
+        <span class="logo-icon" aria-hidden="true">☕</span>
+        <span class="logo-text">Mộc Café</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#chinh-sach">Chính sách</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <button type="button" id="openCartBtn" class="cart-btn" aria-label="Mở giỏ hàng">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-btn-label">Giỏ hàng</span>
+        <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner khuyến mãi -->
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-tag">Ưu đãi tại TP.HCM • Website thực hành – không bán hàng thật</div>
+          <h1>Hương vị cà phê rang mộc cho buổi sáng trọn vẹn</h1>
+          <p>
+            Chuyên cà phê hạt rang mới mỗi tuần và dụng cụ pha chế chuẩn gu tại TP.HCM.
+            <strong>Miễn phí giao hàng cho đơn từ 300.000đ</strong> (phí đồng giá 25.000đ cho đơn dưới 300.000đ).
+          </p>
+          <div class="hero-actions">
+            <a href="#san-pham" class="btn btn-primary">Xem sản phẩm ngay</a>
+            <a href="#chinh-sach" class="btn btn-outline">Chính sách giao &amp; đổi trả</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <span class="hero-emoji">☕</span>
+            <p class="hero-card-title">Rang mộc mỗi tuần</p>
+            <p class="hero-card-sub">Thanh toán khi nhận hàng (COD)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục sản phẩm -->
+    <section id="san-pham" class="section products-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Sản phẩm của Mộc Café</h2>
+            <p class="section-desc">Chọn cà phê hạt rang xay hoặc dụng cụ pha chế phù hợp với gu của bạn.</p>
+          </div>
+
+          <!-- Bộ lọc theo nhóm -->
+          <div class="filter-group" role="group" aria-label="Lọc sản phẩm theo nhóm">
+            <button type="button" class="filter-btn active" data-filter="all">Tất cả (8)</button>
+            <button type="button" class="filter-btn" data-filter="ca-phe-hat">Cà phê hạt (4)</button>
+            <button type="button" class="filter-btn" data-filter="dung-cu-pha-che">Dụng cụ pha chế (4)</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Chính sách -->
+    <section id="chinh-sach" class="section policy-section">
+      <div class="container">
+        <h2>Chính sách mua hàng</h2>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🚚</div>
+            <h3>Chính sách giao hàng</h3>
+            <p>
+              Giao hàng nội thành TP.HCM trong vòng 24 giờ. Phí giao hàng đồng giá
+              <strong>25.000đ</strong>, miễn phí hoàn toàn cho đơn hàng từ <strong>300.000đ</strong> trở lên.
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🔄</div>
+            <h3>Đổi trả trong 7 ngày</h3>
+            <p>
+              Hỗ trợ đổi trả miễn phí trong <strong>7 ngày</strong> kể từ khi nhận hàng nếu sản phẩm bị lỗi từ nhà sản xuất,
+              hư hỏng bao bì khi vận chuyển hoặc giao nhầm món.
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">💵</div>
+            <h3>Thanh toán khi nhận hàng (COD)</h3>
+            <p>
+              Bạn kiểm tra tình trạng gói hàng trước khi thanh toán tiền mặt cho nhân viên giao hàng.
+              Cửa hàng không thu thông tin thẻ hay thanh toán trực tuyến.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="lien-he" class="section contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Liên hệ Mộc Café</h2>
+            <p>Nếu bạn cần tư vấn chọn hạt cà phê hoặc dụng cụ pha chế phù hợp, hãy liên hệ với chúng tôi:</p>
+          </div>
+          <ul class="contact-list">
+            <li><strong>Địa chỉ:</strong> 128 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh</li>
+            <li><strong>Giờ hoạt động:</strong> 08:00 – 21:00 (Thứ 2 – Chủ nhật)</li>
+            <li><strong>Điện thoại (minh họa):</strong> 0900 123 456</li>
+            <li><strong>Email (minh họa):</strong> lienhe@moccafe-thuchanh.vn</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mộc Café</strong> – Cửa hàng cà phê hạt &amp; dụng cụ pha chế tại TP.HCM</p>
+      <p class="footer-note">Website thực hành – không bán hàng thật</p>
+    </div>
+  </footer>
+
+  <!-- Lớp phủ & Ngăn kéo Giỏ hàng + Đặt hàng -->
+  <div id="cartOverlay" class="cart-overlay" hidden></div>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Giỏ hàng và đặt hàng" hidden>
+    <div class="drawer-header">
+      <h2>Giỏ hàng của bạn</h2>
+      <button type="button" id="closeCartBtn" class="close-btn" aria-label="Đóng giỏ hàng">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Thông báo đặt hàng thành công -->
+      <div id="orderSuccessBox" class="order-success" hidden>
+        <div class="success-icon" aria-hidden="true">✅</div>
+        <h3>Đặt hàng thành công!</h3>
+        <p>Cảm ơn bạn đã đặt hàng tại <strong>Mộc Café</strong>.</p>
+        <div class="order-code-box">
+          <span>Mã đơn hàng của bạn:</span>
+          <strong id="orderCodeText">MC-000000</strong>
+        </div>
+        <p id="orderSummaryText" class="order-summary-note"></p>
+        <p class="practice-reminder">Lưu ý: Đây là website thực hành – không bán hàng thật, đơn hàng không được gửi đi đâu.</p>
+        <button type="button" id="continueShoppingBtn" class="btn btn-primary btn-full">Tiếp tục xem sản phẩm</button>
+      </div>
+
+      <!-- Nội dung giỏ hàng -->
+      <div id="cartContent">
+        <div id="freeShipHint" class="freeship-hint"></div>
+
+        <div id="cartEmpty" class="cart-empty" hidden>
+          <span class="empty-emoji" aria-hidden="true">🛒</span>
+          <p>Giỏ hàng của bạn đang trống.</p>
+          <p class="empty-sub">Hãy chọn thêm cà phê hạt hoặc dụng cụ pha chế nhé!</p>
+        </div>
+
+        <ul id="cartList" class="cart-list"></ul>
+
+        <!-- Tổng kết tiền -->
+        <div id="cartSummary" class="cart-summary" hidden>
+          <div class="summary-row">
+            <span>Tạm tính</span>
+            <strong id="subtotalText">0đ</strong>
+          </div>
+          <div class="summary-row">
+            <span>Phí giao hàng</span>
+            <strong id="shippingText">0đ</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Tổng tiền</span>
+            <strong id="totalText">0đ</strong>
+          </div>
+        </div>
+
+        <!-- Form đặt hàng COD -->
+        <form id="checkoutForm" class="checkout-form" hidden novalidate>
+          <h3>Thông tin giao hàng</h3>
+
+          <div class="form-group">
+            <label for="customerName">Họ tên <span class="req">*</span></label>
+            <input type="text" id="customerName" name="customerName" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Số điện thoại <span class="req">*</span></label>
+            <input type="tel" id="customerPhone" name="customerPhone" placeholder="Ví dụ: 0901234567" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress">Địa chỉ giao hàng <span class="req">*</span></label>
+            <input type="text" id="customerAddress" name="customerAddress" placeholder="Số nhà, đường, phường/xã, quận/huyện, TP.HCM" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerNote">Ghi chú (không bắt buộc)</label>
+            <textarea id="customerNote" name="customerNote" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến"></textarea>
+          </div>
+
+          <div class="payment-box">
+            <span class="payment-title">Phương thức thanh toán</span>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="COD" checked readonly />
+              <span>Thanh toán khi nhận hàng (COD)</span>
+            </label>
+          </div>
+
+          <label class="consent-checkbox">
+            <input type="checkbox" id="consentCheck" required />
+            <span>Tôi đồng ý cho cửa hàng dùng thông tin này để giao hàng <span class="req">*</span></span>
+          </label>
+
+          <p id="formError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Xác nhận đặt hàng (COD)</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Thông báo nổi ngắn khi thêm vào giỏ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
