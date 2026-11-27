@@ -29,11 +29,16 @@ const PROMO_MIN_SUBTOTAL = 200000;
 const PROMO_DISCOUNT_RATE = 0.1;
 
 let activeFilter = "all";
+let searchQuery = "";
 let cart = loadCart();
 let appliedPromo = localStorage.getItem(PROMO_STORAGE_KEY) || "";
 
 // Các phần tử DOM
 const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const noProductsMsg = document.getElementById("noProductsMsg");
+const noProductsText = document.getElementById("noProductsText");
+const resetSearchBtn = document.getElementById("resetSearchBtn");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const cartCountEl = document.getElementById("cartCount");
 const openCartBtn = document.getElementById("openCartBtn");
@@ -87,12 +92,34 @@ function saveCart() {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
 }
 
-// Hiển thị danh sách sản phẩm theo bộ lọc
-function renderProducts() {
-  const filtered = activeFilter === "all"
-    ? PRODUCTS
-    : PRODUCTS.filter((p) => p.categorySlug === activeFilter);
+// Chuẩn hóa chuỗi tiếng Việt để tìm kiếm không phân biệt dấu
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d");
+}
 
+// Hiển thị danh sách sản phẩm theo bộ lọc và từ khóa tìm kiếm
+function renderProducts() {
+  const keyword = normalizeText(searchQuery.trim());
+  const filtered = PRODUCTS.filter((p) => {
+    const matchCategory = activeFilter === "all" || p.categorySlug === activeFilter;
+    const matchName = !keyword || normalizeText(p.name).includes(keyword);
+    return matchCategory && matchName;
+  });
+
+  if (filtered.length === 0) {
+    productGrid.innerHTML = "";
+    noProductsText.textContent = searchQuery.trim()
+      ? `Không tìm thấy sản phẩm nào phù hợp với từ khóa "${searchQuery.trim()}".`
+      : "Không có sản phẩm nào trong nhóm này.";
+    noProductsMsg.hidden = false;
+    return;
+  }
+
+  noProductsMsg.hidden = true;
   productGrid.innerHTML = filtered
     .map(
       (product) => `
@@ -274,6 +301,19 @@ function generateOrderCode() {
   const randomNum = Math.floor(100000 + Math.random() * 900000);
   return `MC-${randomNum}`;
 }
+
+// Sự kiện tìm kiếm sản phẩm theo tên
+searchInput.addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderProducts();
+});
+
+resetSearchBtn.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  renderProducts();
+  searchInput.focus();
+});
 
 // Sự kiện lọc sản phẩm
 filterButtons.forEach((btn) => {
