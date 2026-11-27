@@ -659,6 +659,60 @@ body {
   border-radius: 12px;
 }
 
+.promo-box {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background-color: #fdfaf7;
+}
+
+.promo-label {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.promo-row {
+  display: flex;
+  gap: 8px;
+}
+
+.promo-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.promo-apply-btn,
+.promo-remove-btn {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.promo-msg {
+  margin: 8px 0 0;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.promo-msg.ok {
+  color: var(--sage);
+}
+
+.promo-msg.err {
+  color: var(--danger);
+}
+
+.discount-row {
+  color: var(--sage);
+}
+
 .summary-row {
   display: flex;
   justify-content: space-between;

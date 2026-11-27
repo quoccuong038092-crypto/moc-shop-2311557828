@@ -21,11 +21,16 @@ const db = getFirestore(firebaseApp);
 
 // Khóa lưu giỏ hàng trong localStorage
 const CART_STORAGE_KEY = "moc_cafe_cart_v1";
+const PROMO_STORAGE_KEY = "moc_cafe_promo_v1";
 const SHIPPING_FEE = 25000;
 const FREE_SHIPPING_THRESHOLD = 300000;
+const PROMO_CODE = "MOC10";
+const PROMO_MIN_SUBTOTAL = 200000;
+const PROMO_DISCOUNT_RATE = 0.1;
 
 let activeFilter = "all";
 let cart = loadCart();
+let appliedPromo = localStorage.getItem(PROMO_STORAGE_KEY) || "";
 
 // Các phần tử DOM
 const productGrid = document.getElementById("productGrid");
@@ -39,6 +44,14 @@ const cartContent = document.getElementById("cartContent");
 const cartEmpty = document.getElementById("cartEmpty");
 const cartList = document.getElementById("cartList");
 const cartSummary = document.getElementById("cartSummary");
+const promoBox = document.getElementById("promoBox");
+const promoInput = document.getElementById("promoInput");
+const applyPromoBtn = document.getElementById("applyPromoBtn");
+const removePromoBtn = document.getElementById("removePromoBtn");
+const promoMessage = document.getElementById("promoMessage");
+const discountRow = document.getElementById("discountRow");
+const discountCodeLabel = document.getElementById("discountCodeLabel");
+const discountText = document.getElementById("discountText");
 const freeShipHint = document.getElementById("freeShipHint");
 const subtotalText = document.getElementById("subtotalText");
 const shippingText = document.getElementById("shippingText");
@@ -112,6 +125,7 @@ function renderCart() {
   if (cart.length === 0) {
     cartEmpty.hidden = false;
     cartList.innerHTML = "";
+    promoBox.hidden = true;
     cartSummary.hidden = true;
     checkoutForm.hidden = true;
     freeShipHint.textContent = `Miễn phí giao hàng cho đơn từ ${formatVND(FREE_SHIPPING_THRESHOLD)}.`;
@@ -119,6 +133,7 @@ function renderCart() {
   }
 
   cartEmpty.hidden = true;
+  promoBox.hidden = false;
   cartSummary.hidden = false;
   checkoutForm.hidden = false;
 
@@ -154,8 +169,31 @@ function renderCart() {
     })
     .join("");
 
+  let discount = 0;
+  if (appliedPromo === PROMO_CODE) {
+    promoInput.value = PROMO_CODE;
+    removePromoBtn.hidden = false;
+    if (subtotal >= PROMO_MIN_SUBTOTAL) {
+      discount = Math.round(subtotal * PROMO_DISCOUNT_RATE);
+      discountRow.hidden = false;
+      discountCodeLabel.textContent = PROMO_CODE;
+      discountText.textContent = `-${formatVND(discount)}`;
+      promoMessage.textContent = `Đã áp dụng mã ${PROMO_CODE}: giảm 10% (${formatVND(discount)}).`;
+      promoMessage.className = "promo-msg ok";
+      promoMessage.hidden = false;
+    } else {
+      discountRow.hidden = true;
+      promoMessage.textContent = `Mã ${PROMO_CODE} chỉ áp dụng cho đơn từ ${formatVND(PROMO_MIN_SUBTOTAL)}.`;
+      promoMessage.className = "promo-msg err";
+      promoMessage.hidden = false;
+    }
+  } else {
+    discountRow.hidden = true;
+    removePromoBtn.hidden = true;
+  }
+
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-  const total = subtotal + shipping;
+  const total = Math.max(0, subtotal - discount) + shipping;
 
   subtotalText.textContent = formatVND(subtotal);
   shippingText.textContent = shipping === 0 ? "Miễn phí (0đ)" : formatVND(shipping);
@@ -324,8 +362,10 @@ checkoutForm.addEventListener("submit", async (e) => {
   }
 
   const subtotal = orderItems.reduce((sum, item) => sum + item.lineTotal, 0);
+  const isPromoValid = appliedPromo === PROMO_CODE && subtotal >= PROMO_MIN_SUBTOTAL;
+  const discount = isPromoValid ? Math.round(subtotal * PROMO_DISCOUNT_RATE) : 0;
   const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-  const total = subtotal + shippingFee;
+  const total = Math.max(0, subtotal - discount) + shippingFee;
   const totalDisplay = formatVND(total);
   const orderCode = generateOrderCode();
 
@@ -345,13 +385,19 @@ checkoutForm.addEventListener("submit", async (e) => {
       consentGiven: true,
       items: orderItems,
       subtotal,
+      promoCode: isPromoValid ? PROMO_CODE : "",
+      discount,
       shippingFee,
       total,
       createdAt: serverTimestamp()
     });
 
-    // Xóa giỏ hàng sau khi ghi Firestore thành công
+    // Xóa giỏ hàng và mã giảm giá sau khi ghi Firestore thành công
     cart = [];
+    appliedPromo = "";
+    localStorage.removeItem(PROMO_STORAGE_KEY);
+    promoInput.value = "";
+    promoMessage.hidden = true;
     saveCart();
     renderCart();
     checkoutForm.reset();
@@ -370,6 +416,37 @@ checkoutForm.addEventListener("submit", async (e) => {
     submitBtn.disabled = false;
     submitBtn.textContent = originalBtnText;
   }
+});
+
+// Áp dụng / hủy mã giảm giá MOC10
+applyPromoBtn.addEventListener("click", () => {
+  const code = promoInput.value.trim().toUpperCase();
+  if (!code) {
+    promoMessage.textContent = "Vui lòng nhập mã giảm giá.";
+    promoMessage.className = "promo-msg err";
+    promoMessage.hidden = false;
+    return;
+  }
+  if (code !== PROMO_CODE) {
+    appliedPromo = "";
+    localStorage.removeItem(PROMO_STORAGE_KEY);
+    renderCart();
+    promoMessage.textContent = `Mã "${code}" không hợp lệ. Dùng mã ${PROMO_CODE} để giảm 10% cho đơn từ ${formatVND(PROMO_MIN_SUBTOTAL)}.`;
+    promoMessage.className = "promo-msg err";
+    promoMessage.hidden = false;
+    return;
+  }
+  appliedPromo = PROMO_CODE;
+  localStorage.setItem(PROMO_STORAGE_KEY, appliedPromo);
+  renderCart();
+});
+
+removePromoBtn.addEventListener("click", () => {
+  appliedPromo = "";
+  localStorage.removeItem(PROMO_STORAGE_KEY);
+  promoInput.value = "";
+  promoMessage.hidden = true;
+  renderCart();
 });
 
 // Khởi chạy ban đầu

@@ -179,11 +179,26 @@
 
         <ul id="cartList" class="cart-list"></ul>
 
+        <!-- Mã giảm giá -->
+        <div id="promoBox" class="promo-box" hidden>
+          <label for="promoInput" class="promo-label">Mã giảm giá (gợi ý: <strong>MOC10</strong> giảm 10% đơn từ 200.000đ)</label>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Nhập mã giảm giá (VD: MOC10)" />
+            <button type="button" id="applyPromoBtn" class="btn btn-outline promo-apply-btn">Áp dụng</button>
+            <button type="button" id="removePromoBtn" class="btn btn-outline promo-remove-btn" hidden>Hủy</button>
+          </div>
+          <p id="promoMessage" class="promo-msg" hidden></p>
+        </div>
+
         <!-- Tổng kết tiền -->
         <div id="cartSummary" class="cart-summary" hidden>
           <div class="summary-row">
             <span>Tạm tính</span>
             <strong id="subtotalText">0đ</strong>
+          </div>
+          <div id="discountRow" class="summary-row discount-row" hidden>
+            <span>Giảm giá (<span id="discountCodeLabel">MOC10</span>)</span>
+            <strong id="discountText">-0đ</strong>
           </div>
           <div class="summary-row">
             <span>Phí giao hàng</span>
