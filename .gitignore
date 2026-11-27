@@ -20,3 +20,6 @@ desktop.ini
 *.key
 *.pem
 .vercel
+
+.vercel
+.env*
