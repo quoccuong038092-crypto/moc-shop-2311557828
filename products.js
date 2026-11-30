@@ -1,83 +1,83 @@
-// Danh sách 8 sản phẩm của Mộc Café chia thành 2 nhóm: Cà phê hạt & Dụng cụ pha chế
+// Danh sách 8 sản phẩm của MANGOLI chia thành 2 nhóm: Xoài sấy dẻo & Trái cây sấy & Combo
 const PRODUCTS = [
   {
-    id: "cf-arabica-caudat",
-    name: "Arabica Cầu Đất Rang Vừa (250g)",
-    category: "Cà phê hạt",
-    categorySlug: "ca-phe-hat",
-    description: "Hương hoa quả nhẹ nhàng, chua thanh dễ chịu, hậu vị ngọt tự nhiên.",
-    price: 145000,
-    emoji: "☕",
-    bgColor: "linear-gradient(135deg, #f3e1d0 0%, #dfc0a3 100%)"
+    id: "mg-xoai-say-deo-tu-nhien",
+    name: "Xoài Sấy Dẻo Tự Nhiên (200g)",
+    category: "Xoài sấy dẻo",
+    categorySlug: "xoai-say-deo",
+    description: "100% xoài cát chín cây tuyển chọn, mềm dẻo vừa phải, giữ trọn vị chua ngọt thanh.",
+    price: 85000,
+    emoji: "🥭",
+    bgColor: "linear-gradient(135deg, #FFF3CC 0%, #FFD56B 100%)"
   },
   {
-    id: "cf-robusta-daklak",
-    name: "Robusta Đắk Lắk Đậm Vị (500g)",
-    category: "Cà phê hạt",
-    categorySlug: "ca-phe-hat",
-    description: "Vị đắng đậm truyền thống, hương sô-cô-la đen, hợp pha phin và cà phê sữa đá.",
-    price: 120000,
-    emoji: "🫘",
-    bgColor: "linear-gradient(135deg, #e7d1be 0%, #c9a384 100%)"
-  },
-  {
-    id: "cf-blend-phin",
-    name: "Blend Phin Truyền Thống (250g)",
-    category: "Cà phê hạt",
-    categorySlug: "ca-phe-hat",
-    description: "Phối trộn 70% Robusta và 30% Arabica, cân bằng giữa độ đậm và hương thơm.",
-    price: 135000,
-    emoji: "🔥",
-    bgColor: "linear-gradient(135deg, #f0d7c4 0%, #d8ab88 100%)"
-  },
-  {
-    id: "cf-coldbrew-camthao",
-    name: "Cold Brew Hương Cam Thảo (250g)",
-    category: "Cà phê hạt",
-    categorySlug: "ca-phe-hat",
-    description: "Rang sáng chuyên biệt cho ủ lạnh, vị thanh mát, thoảng hương cam vàng.",
-    price: 155000,
-    emoji: "🧊",
-    bgColor: "linear-gradient(135deg, #e2ece6 0%, #b8d0c1 100%)"
-  },
-  {
-    id: "dc-phin-nhom",
-    name: "Phin Nhôm Truyền Thống (170ml)",
-    category: "Dụng cụ pha chế",
-    categorySlug: "dung-cu-pha-che",
-    description: "Nhôm dày giữ nhiệt tốt, lỗ lọc đều giúp chiết xuất cà phê đậm đà chuẩn gu Việt.",
-    price: 65000,
-    emoji: "🫖",
-    bgColor: "linear-gradient(135deg, #ebe6e0 0%, #cfc6bc 100%)"
-  },
-  {
-    id: "dc-pheu-v60",
-    name: "Phễu Lọc V60 Sứ Trắng (Size 02)",
-    category: "Dụng cụ pha chế",
-    categorySlug: "dung-cu-pha-che",
-    description: "Rãnh xoắn ốc giúp nước thoát đều, phù hợp pha Pour Over cho 1–3 tách.",
+    id: "mg-xoai-say-deo-tui-lon",
+    name: "Xoài Sấy Dẻo Túi Tiết Kiệm (500g)",
+    category: "Xoài sấy dẻo",
+    categorySlug: "xoai-say-deo",
+    description: "Túi zip tiện lợi cho văn phòng hoặc gia đình, không chất bảo quản, không phẩm màu.",
     price: 185000,
-    emoji: "⏳",
-    bgColor: "linear-gradient(135deg, #f5efe8 0%, #dfd2c3 100%)"
+    emoji: "💛",
+    bgColor: "linear-gradient(135deg, #FFEBB3 0%, #F5A623 100%)"
   },
   {
-    id: "dc-am-co-ngong",
-    name: "Ấm Cổ Ngỗng Rót Tay (600ml)",
-    category: "Dụng cụ pha chế",
-    categorySlug: "dung-cu-pha-che",
-    description: "Thép không gỉ phủ sơn nhám, vòi rót mảnh dễ kiểm soát dòng nước.",
-    price: 320000,
-    emoji: "🫗",
-    bgColor: "linear-gradient(135deg, #e4e8ec 0%, #c1cad3 100%)"
+    id: "mg-xoai-say-muoi-ot",
+    name: "Xoài Sấy Dẻo Muối Ớt (200g)",
+    category: "Xoài sấy dẻo",
+    categorySlug: "xoai-say-deo",
+    description: "Vị xoài dẻo ngọt quyện muối ớt Tây Ninh cay nhẹ kích thích vị giác.",
+    price: 95000,
+    emoji: "🌶️",
+    bgColor: "linear-gradient(135deg, #FFE4C4 0%, #F7A072 100%)"
   },
   {
-    id: "dc-coi-xay-tay",
-    name: "Cối Xay Cà Phê Cầm Tay Lưỡi Thép",
-    category: "Dụng cụ pha chế",
-    categorySlug: "dung-cu-pha-che",
-    description: "Điều chỉnh nhiều cỡ xay từ phin đến Pour Over, nhỏ gọn dễ mang theo.",
-    price: 450000,
-    emoji: "⚙️",
-    bgColor: "linear-gradient(135deg, #e8dfd8 0%, #c5b3a3 100%)"
+    id: "mg-xoai-say-mat-ong",
+    name: "Xoài Sấy Dẻo Mật Ong Gừng (200g)",
+    category: "Xoài sấy dẻo",
+    categorySlug: "xoai-say-deo",
+    description: "Áo lớp mật ong rừng và gừng ấm nhẹ, thơm dịu, ăn vặt không ngán.",
+    price: 105000,
+    emoji: "🍯",
+    bgColor: "linear-gradient(135deg, #FFF0C2 0%, #F3B749 100%)"
+  },
+  {
+    id: "mg-thom-say-deo",
+    name: "Thơm (Dứa) Sấy Dẻo Mật Đường (200g)",
+    category: "Trái cây sấy & Combo",
+    categorySlug: "trai-cay-say-combo",
+    description: "Thơm chín vàng cắt khoanh sấy lạnh giữ độ dẻo, chua ngọt tự nhiên.",
+    price: 75000,
+    emoji: "🍍",
+    bgColor: "linear-gradient(135deg, #F6F7D4 0%, #DCE775 100%)"
+  },
+  {
+    id: "mg-chuoi-say-deo",
+    name: "Chuối Sấy Dẻo Mè Rang (250g)",
+    category: "Trái cây sấy & Combo",
+    categorySlug: "trai-cay-say-combo",
+    description: "Chuối sứ chín ngọt dẻo tự nhiên phủ mè trắng rang thơm bùi.",
+    price: 65000,
+    emoji: "🍌",
+    bgColor: "linear-gradient(135deg, #FFF6D6 0%, #F0D475 100%)"
+  },
+  {
+    id: "mg-combo-3-vi-xoai",
+    name: "Combo 3 Vị Xoài Sấy MANGOLI (3×150g)",
+    category: "Trái cây sấy & Combo",
+    categorySlug: "trai-cay-say-combo",
+    description: "Gồm Xoài tự nhiên, Xoài muối ớt và Xoài mật ong gừng, tiện mang đi học và du lịch.",
+    price: 215000,
+    emoji: "🎁",
+    bgColor: "linear-gradient(135deg, #E3F3E4 0%, #A5D6A7 100%)"
+  },
+  {
+    id: "mg-hop-qua-trai-cay",
+    name: "Hộp Quà Trái Cây Sấy Nhiệt Đới (600g)",
+    category: "Trái cây sấy & Combo",
+    categorySlug: "trai-cay-say-combo",
+    description: "Tổng hợp xoài sấy dẻo, thơm sấy, chuối sấy và dừa giòn trong hộp quà xanh vàng.",
+    price: 310000,
+    emoji: "🥥",
+    bgColor: "linear-gradient(135deg, #E8F5E9 0%, #FFE082 100%)"
   }
 ];

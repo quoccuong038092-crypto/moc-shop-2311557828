@@ -299,7 +299,7 @@ function showToast(message) {
 // Tạo mã đơn hàng ngẫu nhiên
 function generateOrderCode() {
   const randomNum = Math.floor(100000 + Math.random() * 900000);
-  return `MC-${randomNum}`;
+  return `MG-${randomNum}`;
 }
 
 // Sự kiện tìm kiếm sản phẩm theo tên

@@ -1,17 +1,18 @@
 :root {
-  --bg: #fbf7f2;
-  --surface: #ffffff;
-  --surface-soft: #f4ece3;
-  --primary: #3b2314;
-  --primary-hover: #52321e;
-  --accent: #c26d3d;
-  --sage: #3f6249;
-  --text: #231710;
-  --text-muted: #6b584b;
-  --border: #e5d8ca;
+  --bg: #FFFDF7;
+  --surface: #FFFFFF;
+  --surface-soft: #FFF7E0;
+  --primary: #2E7D32;
+  --primary-hover: #1B5E20;
+  --accent: #F5A623;
+  --accent-bright: #FFC107;
+  --sage: #2E7D32;
+  --text: #2B2111;
+  --text-muted: #6B5D4D;
+  --border: #F2DFB6;
   --danger: #b42318;
   --radius: 14px;
-  --shadow: 0 6px 20px rgba(59, 35, 20, 0.08);
+  --shadow: 0 6px 20px rgba(46, 125, 50, 0.1);
 }
 
 * {
@@ -37,8 +38,8 @@ body {
 
 /* Thanh thông báo cố định trên cùng */
 .practice-bar {
-  background-color: #2b180d;
-  color: #fdebd8;
+  background-color: #1B5E20;
+  color: #FFFDF7;
   text-align: center;
   font-size: 0.875rem;
   font-weight: 600;
@@ -127,8 +128,8 @@ body {
 }
 
 .cart-badge {
-  background-color: var(--accent);
-  color: #fff;
+  background-color: var(--accent-bright);
+  color: #2B2111;
   min-width: 22px;
   height: 22px;
   border-radius: 999px;
@@ -156,12 +157,12 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--primary);
-  color: #fff;
+  background-color: var(--accent);
+  color: #2B2111;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-hover);
+  background-color: var(--accent-bright);
 }
 
 .btn-outline {
@@ -181,7 +182,7 @@ body {
 /* Banner */
 .hero-banner {
   padding: 40px 0 32px;
-  background: linear-gradient(135deg, #f6ebe0 0%, #efe0d1 100%);
+  background: linear-gradient(135deg, #FFF7DC 0%, #FFE599 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -194,9 +195,9 @@ body {
 
 .hero-tag {
   display: inline-block;
-  background-color: #fff7ed;
-  color: var(--accent);
-  border: 1px solid #f0cfb3;
+  background-color: #FFFDF7;
+  color: #2E7D32;
+  border: 1px solid #FFC107;
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 0.85rem;
@@ -437,7 +438,7 @@ body {
 .product-price {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--accent);
+  color: #C67600;
 }
 
 .add-btn {
@@ -518,8 +519,8 @@ body {
 
 /* Footer */
 .site-footer {
-  background-color: var(--primary);
-  color: #f3e5d8;
+  background-color: #1B5E20;
+  color: #FFFDF7;
   padding: 22px 0;
   font-size: 0.9rem;
 }
@@ -537,7 +538,7 @@ body {
 
 .footer-note {
   font-weight: 600;
-  color: #f7c59f;
+  color: #FFC107;
 }
 
 /* Cart Drawer */
@@ -692,7 +693,7 @@ body {
 .cart-item-total {
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--accent);
+  color: #C67600;
 }
 
 .remove-btn {
