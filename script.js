@@ -67,6 +67,7 @@ const orderSuccessBox = document.getElementById("orderSuccessBox");
 const orderCodeText = document.getElementById("orderCodeText");
 const orderSummaryText = document.getElementById("orderSummaryText");
 const continueShoppingBtn = document.getElementById("continueShoppingBtn");
+const comboOfferBtn = document.getElementById("comboOfferBtn");
 const toastEl = document.getElementById("toast");
 
 let toastTimer = null;
@@ -76,12 +77,15 @@ function formatVND(amount) {
   return amount.toLocaleString("vi-VN") + "đ";
 }
 
-// Đọc giỏ hàng từ localStorage
+// Đọc giỏ hàng từ localStorage (tự động lọc bỏ sản phẩm không còn trong danh mục)
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item) => item && item.qty > 0 && PRODUCTS.some((p) => p.id === item.id)
+    );
   } catch {
     return [];
   }
@@ -134,7 +138,7 @@ function renderProducts() {
           <div class="product-footer">
             <span class="product-price">${formatVND(product.price)}</span>
             <button type="button" class="add-btn" data-id="${product.id}">
-              + Thêm vào giỏ
+              Đặt hàng ngay
             </button>
           </div>
         </div>
@@ -325,11 +329,12 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Sự kiện bấm nút "Thêm vào giỏ"
+// Sự kiện bấm nút "Đặt hàng ngay"
 productGrid.addEventListener("click", (e) => {
   const btn = e.target.closest(".add-btn");
   if (!btn) return;
   addToCart(btn.dataset.id);
+  openCart();
 });
 
 // Sự kiện tăng/giảm/xóa trong giỏ
@@ -488,6 +493,24 @@ removePromoBtn.addEventListener("click", () => {
   promoMessage.hidden = true;
   renderCart();
 });
+
+// Sự kiện bấm nút "Nhận ưu đãi ngay" ở CTA Banner (thêm Combo 2 vị & áp dụng mã MOC10)
+if (comboOfferBtn) {
+  comboOfferBtn.addEventListener("click", () => {
+    PRODUCTS.forEach((product) => {
+      const existing = cart.find((item) => item.id === product.id);
+      if (!existing) {
+        cart.push({ id: product.id, qty: 1 });
+      }
+    });
+    appliedPromo = PROMO_CODE;
+    localStorage.setItem(PROMO_STORAGE_KEY, appliedPromo);
+    saveCart();
+    renderCart();
+    openCart();
+    showToast("Đã thêm Combo 2 vị & áp dụng mã MOC10 (giảm 10%)!");
+  });
+}
 
 // Khởi chạy ban đầu
 renderProducts();
