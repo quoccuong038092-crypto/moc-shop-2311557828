@@ -70,20 +70,25 @@ body {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
   color: var(--primary);
 }
 
-.logo-icon {
-  font-size: 1.5rem;
+.logo-img {
+  width: 120px;
+  height: 62px;
+  object-fit: cover;
+  object-position: center 48%;
+  mix-blend-mode: multiply;
+  display: block;
 }
 
 .logo-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
 }
 
 .main-nav {
@@ -203,6 +208,34 @@ body {
   grid-template-columns: 1.4fr 0.8fr;
   gap: 28px;
   align-items: center;
+}
+
+.hero-inner.hero-centered {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-inner.hero-centered .hero-content {
+  max-width: 780px;
+}
+
+.hero-logo-wrap {
+  margin: 0 auto 14px;
+}
+
+.hero-logo-img {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  display: block;
+  margin: 0 auto;
+}
+
+.hero-actions-center {
+  justify-content: center;
 }
 
 .hero-tag {
@@ -509,6 +542,22 @@ body {
 .about-section {
   background-color: var(--surface);
   border-top: 1px solid var(--border);
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.about-stamp-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent-bright);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.12);
+  flex-shrink: 0;
 }
 
 .vision-mission-grid {
@@ -873,6 +922,22 @@ body {
 .detail-price {
   font-size: 1.2rem;
   color: #C67600;
+}
+
+.footer-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 14px;
+  background-color: #FFFDF7;
+  padding: 4px;
+  flex-shrink: 0;
 }
 
 .footer-seo {
@@ -1396,5 +1461,14 @@ body {
   }
   .footer-right {
     align-items: flex-start;
+  }
+  .about-header,
+  .footer-brand-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .logo-img {
+    width: 96px;
+    height: 50px;
   }
 }
