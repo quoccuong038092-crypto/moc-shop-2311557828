@@ -580,21 +580,15 @@ removePromoBtn.addEventListener("click", () => {
   renderCart();
 });
 
-// Sự kiện bấm nút "Nhận ưu đãi ngay" ở CTA Banner (thêm Combo 2 vị & áp dụng mã MOC10)
+// Sự kiện bấm nút "Nhận ưu đãi ngay" ở CTA Banner (thêm sản phẩm Combo 2 vị)
 if (comboOfferBtn) {
   comboOfferBtn.addEventListener("click", () => {
-    PRODUCTS.forEach((product) => {
-      const existing = cart.find((item) => item.id === product.id);
-      if (!existing) {
-        cart.push({ id: product.id, qty: 1 });
-      }
-    });
-    appliedPromo = PROMO_CODE;
-    localStorage.setItem(PROMO_STORAGE_KEY, appliedPromo);
-    saveCart();
-    renderCart();
-    openCart();
-    showToast("Đã thêm Combo 2 vị & áp dụng mã MOC10 (giảm 10%)!");
+    const comboProduct = PRODUCTS.find((p) => p.id === "mg-combo-2-vi-500g");
+    if (comboProduct) {
+      addToCart(comboProduct.id);
+      openCart();
+      showToast("Đã thêm Combo 2 Vị MANGOLI (190.000đ) vào giỏ!");
+    }
   });
 }
 

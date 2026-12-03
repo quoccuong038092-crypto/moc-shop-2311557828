@@ -35,5 +35,23 @@ const PRODUCTS = [
     emoji: "🌶️",
     image: "product-muoi-ot.jpg",
     bgColor: "linear-gradient(135deg, #FFE4C4 0%, #F5A623 100%)"
+  },
+  {
+    id: "mg-combo-2-vi-500g",
+    name: "Combo 2 Vị MANGOLI (2×250g)",
+    category: "Tiết Kiệm • Combo 2 Vị",
+    categorySlug: "combo",
+    description:
+      "Gồm 1 túi Xoài Sấy Dẻo Nguyên Bản (250g) và 1 túi Xoài Sấy Dẻo Muối Ớt (250g). Thưởng thức trọn vẹn cả 2 vị với giá ưu đãi.",
+    details: {
+      weight: "2 túi zip × 250g (tổng 500g)",
+      origin: "Xoài Việt Nam chọn lọc • Đóng gói tại TP.HCM",
+      ingredients: "1 túi Xoài Sấy Dẻo Nguyên Bản + 1 túi Xoài Sấy Dẻo Muối Ớt, không chất bảo quản",
+      usage: "Phù hợp dùng thử cả 2 vị, chia sẻ cùng bạn bè, đồng nghiệp hoặc làm quà tặng."
+    },
+    price: 190000,
+    emoji: "🎁",
+    image: "product-combo-2-vi.jpg",
+    bgColor: "linear-gradient(135deg, #E8F5E9 0%, #FFE082 100%)"
   }
 ];
