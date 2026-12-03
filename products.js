@@ -1,4 +1,4 @@
-// 2 dòng sản phẩm chủ lực của MANGOLI (đóng gói túi zip 250g, sản phẩm của TP.HCM)
+// 2 dòng sản phẩm chủ lực & Combo 2 vị của MANGOLI (đóng gói túi zip 250g, đặc sản miền Tây Nam Bộ, Việt Nam)
 const PRODUCTS = [
   {
     id: "mg-xoai-say-deo-nguyen-ban-250g",
@@ -9,7 +9,7 @@ const PRODUCTS = [
       "Vị chua nhẹ, ngọt thanh, mềm dẻo giữ trọn vị xoài tươi. Phù hợp dân văn phòng, người yêu lối sống Healthy.",
     details: {
       weight: "Túi zip 250g tiện lợi, dễ bảo quản",
-      origin: "Vùng trồng xoài Việt Nam chọn lọc • Đóng gói tại TP.HCM",
+      origin: "Vùng trồng xoài chọn lọc • Đặc sản miền Tây Nam Bộ, Việt Nam",
       ingredients: "100% xoài tươi tự nhiên, không chất bảo quản, không phẩm màu tổng hợp",
       usage: "Ăn liền khi đi học, đi làm, xem phim hoặc du lịch. Đóng kín túi zip sau khi mở."
     },
@@ -27,7 +27,7 @@ const PRODUCTS = [
       "Vị chua ngọt mặn cay đậm đà, kích thích vị giác. Phiên bản tiện lợi thay thế xoài lắc dành cho Gen Z.",
     details: {
       weight: "Túi zip 250g sạch sẽ, không dính tay",
-      origin: "Xoài Việt Nam kết hợp muối ớt đặc trưng • Sản phẩm của TP.HCM",
+      origin: "Xoài kết hợp muối ớt đặc trưng • Đặc sản miền Tây Nam Bộ, Việt Nam",
       ingredients: "Xoài tươi chọn lọc, muối ớt tự nhiên, không chất bảo quản",
       usage: "Thích hợp nhâm nhi khi cày phim, chơi game, học nhóm hoặc tụ tập bạn bè."
     },
@@ -45,7 +45,7 @@ const PRODUCTS = [
       "Gồm 1 túi Xoài Sấy Dẻo Nguyên Bản (250g) và 1 túi Xoài Sấy Dẻo Muối Ớt (250g). Thưởng thức trọn vẹn cả 2 vị với giá ưu đãi.",
     details: {
       weight: "2 túi zip × 250g (tổng 500g)",
-      origin: "Xoài Việt Nam chọn lọc • Đóng gói tại TP.HCM",
+      origin: "Vùng trồng xoài chọn lọc • Đặc sản miền Tây Nam Bộ, Việt Nam",
       ingredients: "1 túi Xoài Sấy Dẻo Nguyên Bản + 1 túi Xoài Sấy Dẻo Muối Ớt, không chất bảo quản",
       usage: "Phù hợp dùng thử cả 2 vị, chia sẻ cùng bạn bè, đồng nghiệp hoặc làm quà tặng."
     },
