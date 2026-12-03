@@ -139,9 +139,13 @@ function renderProducts() {
     .map(
       (product) => `
       <article class="product-card">
-        <div class="product-thumb" style="background: ${product.bgColor};">
+        <div class="product-thumb" style="background: ${product.bgColor};" data-detail-id="${product.id}" title="Nhấp để xem chi tiết ${product.name}">
           <span class="product-category">${product.category}</span>
-          <span class="product-emoji" aria-hidden="true">${product.emoji}</span>
+          ${
+            product.image
+              ? `<img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy" />`
+              : `<span class="product-emoji" aria-hidden="true">${product.emoji}</span>`
+          }
         </div>
         <div class="product-body">
           <h3 class="product-title">${product.name}</h3>
@@ -196,7 +200,11 @@ function renderCart() {
       return `
         <li class="cart-item">
           <div class="cart-item-thumb" style="background: ${product.bgColor};" aria-hidden="true">
-            ${product.emoji}
+            ${
+              product.image
+                ? `<img src="${product.image}" alt="${product.name}" class="cart-item-img" />`
+                : product.emoji
+            }
           </div>
           <div>
             <p class="cart-item-name">${product.name}</p>
@@ -345,11 +353,11 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Sự kiện bấm nút "Xem chi tiết" hoặc "Mua ngay" trên thẻ sản phẩm
+// Sự kiện bấm vào ảnh hoặc nút "Xem chi tiết" hoặc nút "Mua ngay" trên thẻ sản phẩm
 productGrid.addEventListener("click", (e) => {
-  const detailBtn = e.target.closest(".detail-btn");
-  if (detailBtn) {
-    openProductDetail(detailBtn.dataset.detailId);
+  const detailTrigger = e.target.closest("[data-detail-id]");
+  if (detailTrigger) {
+    openProductDetail(detailTrigger.dataset.detailId);
     return;
   }
   const addBtn = e.target.closest(".add-btn");
@@ -365,7 +373,11 @@ function openProductDetail(productId) {
 
   detailTag.textContent = product.category;
   detailThumb.style.background = product.bgColor;
-  detailThumb.textContent = product.emoji;
+  if (product.image) {
+    detailThumb.innerHTML = `<img src="${product.image}" alt="${product.name}" class="detail-thumb-img" />`;
+  } else {
+    detailThumb.textContent = product.emoji;
+  }
   detailTitle.textContent = product.name;
   detailDesc.textContent = product.description;
   detailPrice.textContent = formatVND(product.price);

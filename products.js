@@ -3,7 +3,7 @@ const PRODUCTS = [
   {
     id: "mg-xoai-say-deo-nguyen-ban-250g",
     name: "Xoài Sấy Dẻo Nguyên Bản (250g)",
-    category: "Best-seller • Healthy & Tự nhiên",
+    category: "100% Tự Nhiên",
     categorySlug: "nguyen-ban",
     description:
       "Vị chua nhẹ, ngọt thanh, mềm dẻo giữ trọn vị xoài tươi. Phù hợp dân văn phòng, người yêu lối sống Healthy.",
@@ -15,15 +15,16 @@ const PRODUCTS = [
     },
     price: 95000,
     emoji: "🥭",
+    image: "product-nguyen-ban.jpg",
     bgColor: "linear-gradient(135deg, #FFF3CC 0%, #FFC107 100%)"
   },
   {
     id: "mg-xoai-say-deo-muoi-ot-250g",
     name: "Xoài Sấy Dẻo Muối Ớt (250g)",
-    category: "Vị Cay Cuốn • Gen Z Yêu Thích",
+    category: "Vị Cay Cuốn",
     categorySlug: "muoi-ot",
     description:
-      "Vị chua ngọt hòa quyện muối ớt mặn nhẹ, cay nồng kích thích vị giác. Phiên bản tiện lợi thay thế xoài lắc dành cho Gen Z.",
+      "Vị chua ngọt mặn cay đậm đà, kích thích vị giác. Phiên bản tiện lợi thay thế xoài lắc dành cho Gen Z.",
     details: {
       weight: "Túi zip 250g sạch sẽ, không dính tay",
       origin: "Xoài Việt Nam kết hợp muối ớt đặc trưng • Sản phẩm của TP.HCM",
@@ -32,6 +33,7 @@ const PRODUCTS = [
     },
     price: 105000,
     emoji: "🌶️",
+    image: "product-muoi-ot.jpg",
     bgColor: "linear-gradient(135deg, #FFE4C4 0%, #F5A623 100%)"
   }
 ];
