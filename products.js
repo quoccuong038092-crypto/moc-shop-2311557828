@@ -1,12 +1,18 @@
-// 2 dòng sản phẩm chủ lực của MANGOLI (đóng gói túi zip 250g, sản phẩm tại TP.HCM)
+// 2 dòng sản phẩm chủ lực của MANGOLI (đóng gói túi zip 250g, sản phẩm của TP.HCM)
 const PRODUCTS = [
   {
     id: "mg-xoai-say-deo-nguyen-ban-250g",
     name: "Xoài Sấy Dẻo Nguyên Bản (250g)",
-    category: "Best-seller / Healthy & Tự nhiên",
+    category: "Best-seller • Healthy & Tự nhiên",
     categorySlug: "nguyen-ban",
     description:
-      "Giữ trọn hương thơm đặc trưng của xoài chín với vị chua nhẹ, ngọt thanh và độ mềm dẻo vừa phải. Dành cho dân văn phòng và người yêu thích vị trái cây nguyên bản.",
+      "Vị chua nhẹ, ngọt thanh, mềm dẻo giữ trọn vị xoài tươi. Phù hợp dân văn phòng, người yêu lối sống Healthy.",
+    details: {
+      weight: "Túi zip 250g tiện lợi, dễ bảo quản",
+      origin: "Vùng trồng xoài Việt Nam chọn lọc • Đóng gói tại TP.HCM",
+      ingredients: "100% xoài tươi tự nhiên, không chất bảo quản, không phẩm màu tổng hợp",
+      usage: "Ăn liền khi đi học, đi làm, xem phim hoặc du lịch. Đóng kín túi zip sau khi mở."
+    },
     price: 95000,
     emoji: "🥭",
     bgColor: "linear-gradient(135deg, #FFF3CC 0%, #FFC107 100%)"
@@ -14,10 +20,16 @@ const PRODUCTS = [
   {
     id: "mg-xoai-say-deo-muoi-ot-250g",
     name: "Xoài Sấy Dẻo Muối Ớt (250g)",
-    category: "Vị Cay Cuốn / Gen Z Yêu Thích",
+    category: "Vị Cay Cuốn • Gen Z Yêu Thích",
     categorySlug: "muoi-ot",
     description:
-      "Sự kết hợp bùng nổ giữa xoài dẻo chua ngọt và muối ớt mặn nhẹ, cay nồng kích thích vị giác. Phiên bản tiện lợi thay thế xoài lắc, càng ăn càng cuốn.",
+      "Vị chua ngọt hòa quyện muối ớt mặn nhẹ, cay nồng kích thích vị giác. Phiên bản tiện lợi thay thế xoài lắc dành cho Gen Z.",
+    details: {
+      weight: "Túi zip 250g sạch sẽ, không dính tay",
+      origin: "Xoài Việt Nam kết hợp muối ớt đặc trưng • Sản phẩm của TP.HCM",
+      ingredients: "Xoài tươi chọn lọc, muối ớt tự nhiên, không chất bảo quản",
+      usage: "Thích hợp nhâm nhi khi cày phim, chơi game, học nhóm hoặc tụ tập bạn bè."
+    },
     price: 105000,
     emoji: "🌶️",
     bgColor: "linear-gradient(135deg, #FFE4C4 0%, #F5A623 100%)"

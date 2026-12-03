@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MANGOLI – Xoài Sấy Dẻo &amp; Đồ Ăn Vặt Trái Cây Tự Nhiên</title>
+  <meta name="keywords" content="xoài sấy dẻo Mangoli, xoài sấy dẻo, xoài sấy dẻo muối ớt" />
+  <meta name="description" content="Xoài Sấy Dẻo Mangoli – Dẻo thơm tự nhiên, trọn vị Xoài Việt. Túi zip 250g tiện lợi, không chất bảo quản tại TP.HCM." />
+  <title>MANGOLI – Xoài Sấy Dẻo Tự Nhiên &amp; Xoài Sấy Dẻo Muối Ớt</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,61 +14,110 @@
     <span>⚠️ Website thực hành – không bán hàng thật</span>
   </div>
 
-  <!-- Đầu trang -->
+  <!-- Thanh điều hướng (Navbar) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo" aria-label="Trang chủ MANGOLI">
+      <a href="#home" class="logo" aria-label="Trang chủ MANGOLI">
         <span class="logo-icon" aria-hidden="true">🥭</span>
         <span class="logo-text">MANGOLI</span>
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#home">Home</a>
         <a href="#san-pham">Sản phẩm</a>
-        <a href="#gioi-thieu">Giới thiệu</a>
-        <a href="#chinh-sach">Chính sách</a>
+        <a href="#cau-chuyen">Câu chuyện thương hiệu</a>
+        <a href="#blog">Blog</a>
         <a href="#lien-he">Liên hệ</a>
       </nav>
 
-      <button type="button" id="openCartBtn" class="cart-btn" aria-label="Mở giỏ hàng">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-btn-label">Giỏ hàng</span>
-        <span id="cartCount" class="cart-badge">0</span>
-      </button>
+      <div class="header-actions">
+        <a href="#san-pham" class="btn btn-primary nav-cta-btn">Mua ngay</a>
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Mở giỏ hàng">
+          <span aria-hidden="true">🛒</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Banner khuyến mãi -->
-    <section class="hero-banner">
+    <!-- 1. Hero Banner -->
+    <section id="home" class="hero-banner">
       <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-tag">MANGOLI • Website thực hành – không bán hàng thật</div>
-          <h1>Dẻo thơm tự nhiên, trọn vị Xoài Việt</h1>
+          <div class="hero-tag">🥭 MANGOLI TP.HCM • Website thực hành – không bán hàng thật</div>
+          <h1>Xoài Sấy Dẻo Mangoli – Dẻo thơm tự nhiên, trọn vị Xoài Việt.</h1>
           <p>
-            Món ăn vặt từ 100% xoài Việt Nam chọn lọc, không chất bảo quản. Mềm dẻo, tiện lợi mang theo mọi lúc khi đi học, đi làm hay du lịch.
+            Món ăn vặt từ 100% xoài Việt Nam chọn lọc, không chất bảo quản. Mềm dẻo, đóng gói túi zip 250g tiện lợi mang theo khi đi học, đi làm hay du lịch.
           </p>
           <div class="hero-actions">
             <a href="#san-pham" class="btn btn-primary">Xem sản phẩm</a>
-            <a href="#san-pham" class="btn btn-outline">Mua ngay</a>
+            <button type="button" id="heroOrderBtn" class="btn btn-outline">Đặt hàng ngay</button>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-card">
             <span class="hero-emoji">🥭</span>
-            <p class="hero-card-title">100% Xoài Việt chọn lọc</p>
-            <p class="hero-card-sub">Miễn phí giao hàng đơn từ 300.000đ (COD)</p>
+            <p class="hero-card-title">Túi zip 250g tiện lợi</p>
+            <p class="hero-card-sub">100% Xoài Việt • Không chất bảo quản</p>
+            <span class="hero-card-pill">Giao nhanh TP.HCM • Thanh toán COD</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Danh mục sản phẩm -->
+    <!-- 2. Giới thiệu ngắn & 3 Giá trị cốt lõi -->
+    <section id="cau-chuyen" class="section about-section">
+      <div class="container">
+        <h2>Câu chuyện thương hiệu MANGOLI</h2>
+        <p class="section-desc">Từ nguồn xoài tươi Việt Nam chọn lọc đến món ăn vặt lành mạnh cho thế hệ trẻ năng động.</p>
+
+        <div class="vision-mission-grid">
+          <article class="vm-card">
+            <div class="vm-badge">🎯 Tầm nhìn</div>
+            <p>
+              Trở thành thương hiệu xoài sấy dẻo được thế hệ trẻ Việt Nam yêu thích và vươn tầm giới thiệu đặc sản trái cây Việt.
+            </p>
+          </article>
+
+          <article class="vm-card">
+            <div class="vm-badge">🌱 Sứ mệnh</div>
+            <p>
+              Lan tỏa giá trị nông sản Việt qua giải pháp ăn vặt lành mạnh, sạch sẽ và tiện lợi từ nguồn xoài Việt Nam chất lượng cao.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="values-heading">3 Giá trị cốt lõi</h3>
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">🥭</div>
+            <h4>100% Tự Nhiên</h4>
+            <p>Không chất bảo quản, giữ trọn hương thơm và vị chua ngọt tự nhiên của xoài chín cây.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">🛡️</div>
+            <h4>Chất Lượng &amp; Vệ Sinh</h4>
+            <p>Tuyển chọn vùng trồng đạt chuẩn, chế biến khép kín và đóng gói túi zip 250g sạch sẽ.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">✨</div>
+            <h4>Tiện Lợi Mọi Lúc</h4>
+            <p>Dễ mang theo, ăn liền khi học tập, làm việc, xem phim hay những chuyến du lịch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sản phẩm nổi bật (Product Showcase) -->
     <section id="san-pham" class="section products-section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>2 Dòng Sản Phẩm Chủ Lực Của MANGOLI</h2>
-            <p class="section-desc">Đóng gói túi zip 250g vệ sinh, tiện lợi – Sản phẩm của TP.HCM.</p>
+            <h2>Sản phẩm nổi bật của MANGOLI</h2>
+            <p class="section-desc">2 dòng sản phẩm chủ lực quy cách túi zip 250g • Sản phẩm của TP.HCM.</p>
           </div>
 
           <!-- Tìm kiếm & Bộ lọc theo nhóm -->
@@ -92,90 +143,39 @@
       </div>
     </section>
 
-    <!-- Giới thiệu thương hiệu MANGOLI -->
-    <section id="gioi-thieu" class="section about-section">
-      <div class="container">
-        <h2>Câu chuyện thương hiệu MANGOLI</h2>
-        <p class="section-desc">Hành trình nâng tầm hương vị xoài Việt Nam trong từng lát xoài sấy dẻo tự nhiên.</p>
-
-        <div class="vision-mission-grid">
-          <article class="vm-card">
-            <div class="vm-badge">🎯 Tầm nhìn</div>
-            <p>
-              Trở thành thương hiệu xoài sấy dẻo được thế hệ trẻ Việt Nam yêu thích và lan tỏa hương vị nông sản Việt ra quốc tế.
-            </p>
-          </article>
-
-          <article class="vm-card">
-            <div class="vm-badge">🌱 Sứ mệnh</div>
-            <p>
-              Mang đến giải pháp ăn vặt lành mạnh, sạch sẽ và tiện lợi từ nguồn xoài Việt Nam chất lượng cao.
-            </p>
-          </article>
-        </div>
-
-        <h3 class="values-heading">Giá trị cốt lõi</h3>
-        <div class="values-grid">
-          <article class="value-card">
-            <div class="value-icon" aria-hidden="true">🥭</div>
-            <h4>100% Tự Nhiên</h4>
-            <p>
-              Nguyên liệu xoài tươi chọn lọc, không chất bảo quản, giữ trọn vị chua ngọt tự nhiên.
-            </p>
-          </article>
-
-          <article class="value-card">
-            <div class="value-icon" aria-hidden="true">🛡️</div>
-            <h4>Chất Lượng &amp; An Toàn</h4>
-            <p>
-              Quy trình chế biến khép kín, đóng gói túi zip 250g vệ sinh, dễ bảo quản.
-            </p>
-          </article>
-
-          <article class="value-card">
-            <div class="value-icon" aria-hidden="true">✨</div>
-            <h4>Tiện Lợi Mọi Lúc</h4>
-            <p>
-              Giải tỏa căng thẳng và buồn miệng khi làm việc, học tập, xem phim hay tụ tập bạn bè.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Đánh giá khách hàng -->
+    <!-- 4. Đánh giá khách hàng & Banner Ưu đãi -->
     <section id="danh-gia" class="section reviews-section">
       <div class="container">
-        <h2>Khách hàng nói gì về MANGOLI?</h2>
-        <p class="section-desc">Trải nghiệm thực tế từ sinh viên, Gen Z và dân văn phòng tại TP.HCM.</p>
+        <h2>Đánh giá từ khách hàng</h2>
+        <p class="section-desc">Phản hồi thực tế từ sinh viên và nhân viên văn phòng về sự tiện lợi, sạch sẽ khi ăn vặt.</p>
 
         <div class="reviews-grid">
           <article class="review-card">
             <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
             <p class="review-quote">
-              “Xoài Sấy Dẻo Nguyên Bản dẻo thơm tự nhiên, vị chua ngọt dịu ăn không bị gắt. Túi zip 250g nhỏ gọn, bỏ balo mang đi học rất tiện.”
+              “Xoài Sấy Dẻo Nguyên Bản dẻo thơm tự nhiên, vị chua ngọt dịu ăn không bị ngán. Túi zip 250g gọn nhẹ, bỏ cặp mang lên giảng đường rất sạch sẽ và tiện.”
             </p>
             <div class="review-author">
               <strong>Huỳnh Trâm</strong>
-              <span>Sinh viên TP.HCM</span>
+              <span>Sinh viên • TP.HCM</span>
             </div>
           </article>
 
           <article class="review-card">
             <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
             <p class="review-quote">
-              “Vị Muối Ớt đậm đà, cay tê vừa phải cực kỳ cuốn! Tiện nhất là ăn sạch sẽ, không dính tay như xoài lắc nên cày phim hay chơi game đều hợp.”
+              “Vị Muối Ớt mặn nhẹ cay cuốn đúng gu Gen Z! Ăn không bị dính tay như xoài lắc nên lúc học bài, cày phim hay chơi game đều cực kỳ thoải mái.”
             </p>
             <div class="review-author">
               <strong>Quốc Thắng</strong>
-              <span>Gen Z • TP.HCM</span>
+              <span>Sinh viên &amp; Gen Z • TP.HCM</span>
             </div>
           </article>
 
           <article class="review-card">
             <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
             <p class="review-quote">
-              “Chiều làm việc hay buồn miệng mà ngại đồ dầu mỡ, có túi xoài sấy MANGOLI nhâm nhi vừa tỉnh táo vừa yên tâm vì không chất bảo quản.”
+              “Xế chiều làm việc văn phòng hay buồn miệng, mở túi zip MANGOLI ăn vài miếng vừa sạch bàn làm việc vừa yên tâm vì 100% tự nhiên, không chất bảo quản.”
             </p>
             <div class="review-author">
               <strong>Minh Anh</strong>
@@ -186,15 +186,14 @@
       </div>
     </section>
 
-    <!-- Banner Khuyến mãi / Kêu gọi mua hàng -->
     <section class="section cta-banner-section">
       <div class="container">
         <div class="cta-banner">
           <div class="cta-banner-text">
-            <span class="cta-badge">🥭 Ưu đãi mở bán tại TP.HCM</span>
-            <h2>Thử ngay Combo 2 vị Mangoli – Giảm giá &amp; Freeship cho đơn đầu tiên</h2>
+            <span class="cta-badge">🎁 Ưu đãi khách hàng mới</span>
+            <h2>Combo dùng thử 2 vị Mangoli – Tặng Voucher &amp; Freeship cho khách hàng mới</h2>
             <p>
-              Gồm 1 túi Xoài Sấy Dẻo Nguyên Bản (250g) + 1 túi Xoài Sấy Dẻo Muối Ớt (250g). Dùng ngay mã <strong>MOC10</strong> giảm 10% cho đơn từ 200.000đ!
+              Trọn bộ 1 túi Nguyên Bản (250g) + 1 túi Muối Ớt (250g). Tự động áp dụng voucher <strong>MOC10</strong> giảm 10% khi bấm nhận ưu đãi!
             </p>
           </div>
           <div class="cta-banner-action">
@@ -204,52 +203,45 @@
       </div>
     </section>
 
-    <!-- Chính sách -->
-    <section id="chinh-sach" class="section policy-section">
+    <!-- 5. Blog & Chính sách -->
+    <section id="blog" class="section blog-section">
       <div class="container">
-        <h2>Chính sách mua hàng</h2>
-        <div class="policy-grid">
-          <article class="policy-card">
-            <div class="policy-icon" aria-hidden="true">🚚</div>
-            <h3>Chính sách giao hàng</h3>
-            <p>
-              Giao hàng nội thành TP.HCM trong vòng 24 giờ. Phí giao hàng đồng giá
-              <strong>25.000đ</strong>, miễn phí hoàn toàn cho đơn hàng từ <strong>300.000đ</strong> trở lên.
-            </p>
+        <h2>Blog &amp; Góc MANGOLI</h2>
+        <p class="section-desc">Chia sẻ nhỏ về cách chọn xoài ngon và thói quen ăn vặt lành mạnh mỗi ngày.</p>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <span class="blog-tag">Nông sản Việt</span>
+            <h3>Vì sao xoài cát chín cây cho độ dẻo thơm tự nhiên nhất?</h3>
+            <p>Chọn đúng độ chín vừa tới giúp lát xoài sấy giữ được màu vàng óng, thớ thịt mềm dẻo mà không cần dùng phụ gia.</p>
           </article>
 
-          <article class="policy-card">
-            <div class="policy-icon" aria-hidden="true">🔄</div>
-            <h3>Đổi trả trong 7 ngày</h3>
-            <p>
-              Hỗ trợ đổi trả miễn phí trong <strong>7 ngày</strong> kể từ khi nhận hàng nếu sản phẩm bị lỗi từ nhà sản xuất,
-              hư hỏng bao bì khi vận chuyển hoặc giao nhầm món.
-            </p>
+          <article class="blog-card">
+            <span class="blog-tag">Healthy Snack</span>
+            <h3>Gợi ý món ăn vặt sạch sẽ cho dân văn phòng &amp; sinh viên</h3>
+            <p>Túi zip 250g giúp bảo quản xoài sấy dẻo luôn thơm ngon, không ám mùi và không làm bẩn bàn phím khi làm việc hay học tập.</p>
           </article>
 
-          <article class="policy-card">
-            <div class="policy-icon" aria-hidden="true">💵</div>
-            <h3>Thanh toán khi nhận hàng (COD)</h3>
-            <p>
-              Bạn kiểm tra tình trạng gói hàng trước khi thanh toán tiền mặt cho nhân viên giao hàng.
-              Cửa hàng không thu thông tin thẻ hay thanh toán trực tuyến.
-            </p>
+          <article class="blog-card">
+            <span class="blog-tag">Chính sách</span>
+            <h3>Giao hàng 24h TP.HCM &amp; Đổi trả trong 7 ngày</h3>
+            <p>Phí giao hàng đồng giá 25.000đ (miễn phí từ 300.000đ), thanh toán COD khi nhận hàng và hỗ trợ đổi trả miễn phí trong 7 ngày.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Liên hệ -->
+    <!-- 6. Liên hệ -->
     <section id="lien-he" class="section contact-section">
       <div class="container">
         <div class="contact-box">
           <div>
             <h2>Liên hệ &amp; Kênh mua sắm MANGOLI</h2>
-            <p>Nếu bạn cần tư vấn chọn vị xoài sấy dẻo hoặc đặt hàng nhanh qua sàn thương mại điện tử, kết nối ngay với MANGOLI:</p>
+            <p>Cần tư vấn vị xoài sấy dẻo phù hợp hoặc đặt hàng nhanh? Kết nối ngay với chúng tôi tại TP.HCM:</p>
             <div class="social-links" aria-label="Kênh mua sắm và tư vấn MANGOLI">
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-btn social-fb">📘 Fanpage Facebook Mangoli</a>
-              <a href="https://shopee.vn/" target="_blank" rel="noopener noreferrer" class="social-btn social-shopee">🛍️ Shopee</a>
-              <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-btn social-tiktok">🎵 TikTok Shop</a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-btn">📘 Fanpage Facebook Mangoli</a>
+              <a href="https://shopee.vn/" target="_blank" rel="noopener noreferrer" class="social-btn">🛍️ Shopee</a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-btn">🎵 TikTok Shop</a>
             </div>
           </div>
           <ul class="contact-list">
@@ -263,21 +255,45 @@
     </section>
   </main>
 
-  <!-- Chân trang -->
+  <!-- 7. Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <p><strong>MANGOLI</strong> – Đồ ăn vặt trái cây &amp; Xoài sấy dẻo tự nhiên tại TP.HCM</p>
+      <div class="footer-brand">
+        <p><strong>MANGOLI – Xoài Sấy Dẻo</strong> | Thương hiệu ăn vặt trái cây tự nhiên tại TP.HCM</p>
         <p class="footer-sub">128 Nguyễn Đình Chiểu, Quận 3, TP.HCM • 0900 123 456 • lienhe@mangoli-thuchanh.vn</p>
+        <p class="footer-seo">
+          Từ khóa: <span>xoài sấy dẻo Mangoli</span> • <span>xoài sấy dẻo</span> • <span>xoài sấy dẻo muối ớt</span>
+        </p>
       </div>
-      <div class="footer-links">
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Fanpage Facebook Mangoli</a>
-        <a href="https://shopee.vn/" target="_blank" rel="noopener noreferrer">Shopee</a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok Shop</a>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Fanpage Facebook Mangoli</a>
+          <a href="https://shopee.vn/" target="_blank" rel="noopener noreferrer">Shopee</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok Shop</a>
+        </div>
+        <p class="footer-note">Website thực hành – không bán hàng thật</p>
       </div>
-      <p class="footer-note">Website thực hành – không bán hàng thật</p>
     </div>
   </footer>
+
+  <!-- Modal Xem chi tiết sản phẩm -->
+  <div id="detailOverlay" class="modal-overlay" hidden></div>
+  <div id="detailModal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="detail-header">
+      <span id="detailTag" class="detail-tag"></span>
+      <button type="button" id="closeDetailBtn" class="close-btn" aria-label="Đóng chi tiết sản phẩm">✕</button>
+    </div>
+    <div class="detail-body">
+      <div id="detailThumb" class="detail-thumb" aria-hidden="true"></div>
+      <h3 id="detailTitle"></h3>
+      <p id="detailDesc" class="detail-desc"></p>
+      <ul id="detailSpecs" class="detail-specs"></ul>
+      <div class="detail-footer">
+        <strong id="detailPrice" class="detail-price"></strong>
+        <button type="button" id="detailBuyBtn" class="btn btn-primary">Mua ngay</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Lớp phủ & Ngăn kéo Giỏ hàng + Đặt hàng -->
   <div id="cartOverlay" class="cart-overlay" hidden></div>
@@ -310,7 +326,7 @@
         <div id="cartEmpty" class="cart-empty" hidden>
           <span class="empty-emoji" aria-hidden="true">🛒</span>
           <p>Giỏ hàng của bạn đang trống.</p>
-          <p class="empty-sub">Hãy chọn thêm xoài sấy dẻo hoặc trái cây sấy nhé!</p>
+          <p class="empty-sub">Hãy chọn thêm xoài sấy dẻo Nguyên Bản hoặc Muối Ớt nhé!</p>
         </div>
 
         <ul id="cartList" class="cart-list"></ul>

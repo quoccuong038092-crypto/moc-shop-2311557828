@@ -68,6 +68,17 @@ const orderCodeText = document.getElementById("orderCodeText");
 const orderSummaryText = document.getElementById("orderSummaryText");
 const continueShoppingBtn = document.getElementById("continueShoppingBtn");
 const comboOfferBtn = document.getElementById("comboOfferBtn");
+const heroOrderBtn = document.getElementById("heroOrderBtn");
+const detailOverlay = document.getElementById("detailOverlay");
+const detailModal = document.getElementById("detailModal");
+const closeDetailBtn = document.getElementById("closeDetailBtn");
+const detailTag = document.getElementById("detailTag");
+const detailThumb = document.getElementById("detailThumb");
+const detailTitle = document.getElementById("detailTitle");
+const detailDesc = document.getElementById("detailDesc");
+const detailSpecs = document.getElementById("detailSpecs");
+const detailPrice = document.getElementById("detailPrice");
+const detailBuyBtn = document.getElementById("detailBuyBtn");
 const toastEl = document.getElementById("toast");
 
 let toastTimer = null;
@@ -137,9 +148,14 @@ function renderProducts() {
           <p class="product-desc">${product.description}</p>
           <div class="product-footer">
             <span class="product-price">${formatVND(product.price)}</span>
-            <button type="button" class="add-btn" data-id="${product.id}">
-              Đặt hàng ngay
-            </button>
+            <div class="product-actions">
+              <button type="button" class="detail-btn" data-detail-id="${product.id}">
+                Xem chi tiết
+              </button>
+              <button type="button" class="add-btn" data-id="${product.id}">
+                Mua ngay
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -329,13 +345,71 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Sự kiện bấm nút "Đặt hàng ngay"
+// Sự kiện bấm nút "Xem chi tiết" hoặc "Mua ngay" trên thẻ sản phẩm
 productGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".add-btn");
-  if (!btn) return;
-  addToCart(btn.dataset.id);
+  const detailBtn = e.target.closest(".detail-btn");
+  if (detailBtn) {
+    openProductDetail(detailBtn.dataset.detailId);
+    return;
+  }
+  const addBtn = e.target.closest(".add-btn");
+  if (!addBtn) return;
+  addToCart(addBtn.dataset.id);
   openCart();
 });
+
+// Mở / đóng modal chi tiết sản phẩm
+function openProductDetail(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  detailTag.textContent = product.category;
+  detailThumb.style.background = product.bgColor;
+  detailThumb.textContent = product.emoji;
+  detailTitle.textContent = product.name;
+  detailDesc.textContent = product.description;
+  detailPrice.textContent = formatVND(product.price);
+  detailBuyBtn.dataset.id = product.id;
+
+  const d = product.details || {};
+  detailSpecs.innerHTML = [
+    d.weight ? `<li><strong>Quy cách:</strong> ${d.weight}</li>` : "",
+    d.origin ? `<li><strong>Xuất xứ:</strong> ${d.origin}</li>` : "",
+    d.ingredients ? `<li><strong>Thành phần:</strong> ${d.ingredients}</li>` : "",
+    d.usage ? `<li><strong>Gợi ý sử dụng:</strong> ${d.usage}</li>` : ""
+  ].join("");
+
+  detailOverlay.hidden = false;
+  detailModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeProductDetail() {
+  detailOverlay.hidden = true;
+  detailModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+closeDetailBtn.addEventListener("click", closeProductDetail);
+detailOverlay.addEventListener("click", closeProductDetail);
+detailBuyBtn.addEventListener("click", () => {
+  const id = detailBuyBtn.dataset.id;
+  closeProductDetail();
+  if (id) {
+    addToCart(id);
+    openCart();
+  }
+});
+
+// Nút "Đặt hàng ngay" trên Hero Banner
+if (heroOrderBtn) {
+  heroOrderBtn.addEventListener("click", () => {
+    if (cart.length === 0 && PRODUCTS.length > 0) {
+      addToCart(PRODUCTS[0].id);
+    }
+    openCart();
+  });
+}
 
 // Sự kiện tăng/giảm/xóa trong giỏ
 cartList.addEventListener("click", (e) => {
