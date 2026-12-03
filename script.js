@@ -592,6 +592,15 @@ if (comboOfferBtn) {
   });
 }
 
+// Theo dõi chuyển mục (Trang chủ, Sản phẩm, Câu chuyện, Blog, Liên hệ) cho GA4
+window.addEventListener("hashchange", () => {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "page_view", {
+      page_path: window.location.pathname + window.location.hash
+    });
+  }
+});
+
 // Khởi chạy ban đầu
 renderProducts();
 renderCart();
