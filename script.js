@@ -142,23 +142,23 @@ function renderProducts() {
     .map(
       (product) => `
       <article class="product-card">
-        <div class="product-thumb" style="background: ${product.bgColor};" data-detail-id="${product.id}" title="Nhấp để xem chi tiết ${product.name}">
+        <a href="product-detail.html?id=${product.id}" class="product-thumb" style="background: ${product.bgColor};" title="Xem chi tiết ${product.name}">
           <span class="product-category">${product.category}</span>
           ${
             product.image
               ? `<img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy" />`
               : `<span class="product-emoji" aria-hidden="true">${product.emoji}</span>`
           }
-        </div>
+        </a>
         <div class="product-body">
-          <h3 class="product-title">${product.name}</h3>
+          <h3 class="product-title"><a href="product-detail.html?id=${product.id}" class="product-title-link">${product.name}</a></h3>
           <p class="product-desc">${product.description}</p>
           <div class="product-footer">
             <span class="product-price">${formatVND(product.price)}</span>
             <div class="product-actions">
-              <button type="button" class="detail-btn" data-detail-id="${product.id}">
+              <a href="product-detail.html?id=${product.id}" class="detail-btn">
                 Xem chi tiết
-              </button>
+              </a>
               <button type="button" class="add-btn" data-id="${product.id}">
                 Mua ngay
               </button>
@@ -626,6 +626,57 @@ window.addEventListener("hashchange", () => {
   }
 });
 
+// Khởi tạo trang chi tiết sản phẩm (product-detail.html?id=...)
+function initProductDetailPage() {
+  const container = document.getElementById("productDetailContainer");
+  if (!container) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+  if (!product) return;
+
+  document.title = `${product.name} – MANGOLI | Xoài Sấy Dẻo`;
+  const pdBreadcrumb = document.getElementById("pdBreadcrumb");
+  const pdImage = document.getElementById("pdImage");
+  const pdTag = document.getElementById("pdTag");
+  const pdTitle = document.getElementById("pdTitle");
+  const pdPrice = document.getElementById("pdPrice");
+  const pdDesc = document.getElementById("pdDesc");
+  const pdIngredients = document.getElementById("pdIngredients");
+  const pdWeight = document.getElementById("pdWeight");
+  const pdPriceSpec = document.getElementById("pdPriceSpec");
+  const pdOrigin = document.getElementById("pdOrigin");
+  const pdStorage = document.getElementById("pdStorage");
+  const pdShopeeBtn = document.getElementById("pdShopeeBtn");
+  const pdAddCartBtn = document.getElementById("pdAddCartBtn");
+
+  if (pdBreadcrumb) pdBreadcrumb.textContent = product.name;
+  if (pdImage && product.image) {
+    pdImage.src = product.image;
+    pdImage.alt = product.name;
+  }
+  if (pdTag) pdTag.textContent = product.category;
+  if (pdTitle) pdTitle.textContent = product.name;
+  if (pdPrice) pdPrice.textContent = formatVND(product.price);
+  if (pdDesc) pdDesc.textContent = product.description;
+
+  const d = product.details || {};
+  if (pdIngredients) pdIngredients.textContent = d.ingredients || "";
+  if (pdWeight) pdWeight.textContent = d.weight || "";
+  if (pdPriceSpec) pdPriceSpec.textContent = formatVND(product.price);
+  if (pdOrigin) pdOrigin.textContent = d.origin || "";
+  if (pdStorage) pdStorage.textContent = d.storage || "";
+  if (pdShopeeBtn) pdShopeeBtn.href = product.shopeeUrl || "https://shopee.vn/trankimhoaa";
+  if (pdAddCartBtn) {
+    pdAddCartBtn.addEventListener("click", () => {
+      addToCart(product.id);
+      openCart();
+    });
+  }
+}
+
 // Khởi chạy ban đầu
 renderProducts();
 renderCart();
+initProductDetailPage();

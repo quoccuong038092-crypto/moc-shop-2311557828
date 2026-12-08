@@ -527,6 +527,10 @@ body {
 }
 
 .detail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background-color: transparent;
   color: var(--primary);
   border: 1px solid var(--primary);
@@ -536,6 +540,15 @@ body {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.product-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-title-link:hover {
+  text-decoration: underline;
 }
 
 .detail-btn:hover {
@@ -1067,6 +1080,176 @@ body {
   margin-top: 12px;
 }
 
+/* Trang chi tiết sản phẩm (product-detail.html) */
+.breadcrumb {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pd-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 460px) 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.pd-media {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  box-shadow: var(--shadow);
+}
+
+.pd-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pd-tag {
+  display: inline-block;
+  background-color: #E8F5E9;
+  color: var(--primary);
+  border: 1px solid #A5D6A7;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.pd-info h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--primary);
+}
+
+.pd-price {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #C67600;
+}
+
+.pd-desc {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.pd-specs-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.pd-specs-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.pd-specs-list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pd-specs-list > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--surface-soft);
+  font-size: 0.92rem;
+}
+
+.pd-specs-list > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pd-specs-list dt {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pd-specs-list dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-shopee {
+  background-color: #EE4D2D;
+  color: #FFFFFF;
+}
+
+.btn-shopee:hover {
+  background-color: #D73211;
+}
+
+/* Câu chuyện thương hiệu mở rộng & Blog SEO */
+.about-story-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 22px;
+  line-height: 1.7;
+}
+
+.about-story-card h3 {
+  margin: 0 0 10px;
+  color: var(--primary);
+}
+
+.about-story-card p {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.about-story-card p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.blog-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.blog-link:hover {
+  text-decoration: underline;
+}
+
 /* Chính sách */
 .policy-section {
   background-color: var(--surface-soft);
@@ -1551,7 +1734,8 @@ body {
   .policy-grid {
     grid-template-columns: 1fr;
   }
-  .contact-box {
+  .contact-box,
+  .pd-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -1614,5 +1798,9 @@ body {
   }
   .logo-text {
     font-size: 1.15rem;
+  }
+  .pd-specs-list > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }
