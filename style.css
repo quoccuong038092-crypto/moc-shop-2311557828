@@ -78,11 +78,13 @@ body {
 }
 
 .logo-img {
-  width: 120px;
-  height: 62px;
+  width: 58px;
+  height: 58px;
   object-fit: cover;
-  object-position: center 48%;
-  mix-blend-mode: multiply;
+  object-position: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent-bright);
+  box-shadow: 0 2px 8px rgba(46, 125, 50, 0.14);
   display: block;
 }
 
@@ -1054,9 +1056,10 @@ body {
   width: 100px;
   height: 100px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 50%;
   background-color: #FFFDF7;
-  padding: 4px;
+  border: 2px solid var(--accent-bright);
+  padding: 3px;
   flex-shrink: 0;
 }
 
@@ -1831,8 +1834,8 @@ body {
     align-items: flex-start;
   }
   .logo-img {
-    width: 72px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   .logo-text {
     font-size: 1.15rem;
