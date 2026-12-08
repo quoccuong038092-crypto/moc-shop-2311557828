@@ -49,14 +49,16 @@ body {
   z-index: 60;
 }
 
-/* Header */
+/* Header Liquid Glass */
 .site-header {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid var(--border);
+  background-color: rgba(255, 253, 247, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 20px rgba(43, 33, 17, 0.06);
   position: sticky;
   top: 36px;
   z-index: 50;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
 
 .header-inner {
@@ -94,26 +96,51 @@ body {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 253, 247, 0.34) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 6px 20px rgba(46, 125, 50, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 
 .main-nav a {
   text-decoration: none;
   color: var(--text);
-  font-weight: 500;
-  font-size: 0.98rem;
-  transition: color 0.15s ease;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.main-nav a:hover,
+.main-nav a:hover {
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 2px 8px rgba(46, 125, 50, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+}
+
 .main-nav a.active {
   color: var(--primary);
   font-weight: 700;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 243, 204, 0.82) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.65);
+  box-shadow:
+    0 4px 14px rgba(245, 166, 35, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.98);
 }
 
-.main-nav a.active {
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 2px;
+.main-nav a:active {
+  transform: scale(0.96);
 }
 
 .header-actions {
@@ -206,9 +233,7 @@ body {
 /* Banner */
 .hero-banner {
   padding: 44px 0 38px;
-  background-image:
-    linear-gradient(135deg, rgba(255, 253, 247, 0.35) 0%, rgba(255, 229, 153, 0.38) 100%),
-    url("hero-mango-orchard.jpg");
+  background-image: url("hero-mango-orchard.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1767,12 +1792,13 @@ body {
     width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 14px;
-    padding-top: 8px;
-    border-top: 1px solid var(--surface-soft);
+    gap: 4px;
+    padding: 5px;
+    border-radius: 20px;
   }
   .main-nav a {
-    font-size: 0.86rem;
+    font-size: 0.82rem;
+    padding: 5px 10px;
     white-space: nowrap;
   }
   .product-grid {
