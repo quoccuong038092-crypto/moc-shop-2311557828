@@ -118,6 +118,7 @@ function normalizeText(str) {
 
 // Hiển thị danh sách sản phẩm theo bộ lọc và từ khóa tìm kiếm
 function renderProducts() {
+  if (!productGrid) return;
   const keyword = normalizeText(searchQuery.trim());
   const filtered = PRODUCTS.filter((p) => {
     const matchCategory = activeFilter === "all" || p.categorySlug === activeFilter;
@@ -127,14 +128,16 @@ function renderProducts() {
 
   if (filtered.length === 0) {
     productGrid.innerHTML = "";
-    noProductsText.textContent = searchQuery.trim()
-      ? `Không tìm thấy sản phẩm nào phù hợp với từ khóa "${searchQuery.trim()}".`
-      : "Không có sản phẩm nào trong nhóm này.";
-    noProductsMsg.hidden = false;
+    if (noProductsText) {
+      noProductsText.textContent = searchQuery.trim()
+        ? `Không tìm thấy sản phẩm nào phù hợp với từ khóa "${searchQuery.trim()}".`
+        : "Không có sản phẩm nào trong nhóm này.";
+    }
+    if (noProductsMsg) noProductsMsg.hidden = false;
     return;
   }
 
-  noProductsMsg.hidden = true;
+  if (noProductsMsg) noProductsMsg.hidden = true;
   productGrid.innerHTML = filtered
     .map(
       (product) => `
@@ -331,17 +334,23 @@ function generateOrderCode() {
 }
 
 // Sự kiện tìm kiếm sản phẩm theo tên
-searchInput.addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  renderProducts();
-});
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderProducts();
+  });
+}
 
-resetSearchBtn.addEventListener("click", () => {
-  searchQuery = "";
-  searchInput.value = "";
-  renderProducts();
-  searchInput.focus();
-});
+if (resetSearchBtn) {
+  resetSearchBtn.addEventListener("click", () => {
+    searchQuery = "";
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.focus();
+    }
+    renderProducts();
+  });
+}
 
 // Sự kiện lọc sản phẩm
 filterButtons.forEach((btn) => {
@@ -354,17 +363,19 @@ filterButtons.forEach((btn) => {
 });
 
 // Sự kiện bấm vào ảnh hoặc nút "Xem chi tiết" hoặc nút "Mua ngay" trên thẻ sản phẩm
-productGrid.addEventListener("click", (e) => {
-  const detailTrigger = e.target.closest("[data-detail-id]");
-  if (detailTrigger) {
-    openProductDetail(detailTrigger.dataset.detailId);
-    return;
-  }
-  const addBtn = e.target.closest(".add-btn");
-  if (!addBtn) return;
-  addToCart(addBtn.dataset.id);
-  openCart();
-});
+if (productGrid) {
+  productGrid.addEventListener("click", (e) => {
+    const detailTrigger = e.target.closest("[data-detail-id]");
+    if (detailTrigger) {
+      openProductDetail(detailTrigger.dataset.detailId);
+      return;
+    }
+    const addBtn = e.target.closest(".add-btn");
+    if (!addBtn) return;
+    addToCart(addBtn.dataset.id);
+    openCart();
+  });
+}
 
 // Mở / đóng modal chi tiết sản phẩm
 function openProductDetail(productId) {
@@ -402,16 +413,30 @@ function closeProductDetail() {
   document.body.style.overflow = "";
 }
 
-closeDetailBtn.addEventListener("click", closeProductDetail);
-detailOverlay.addEventListener("click", closeProductDetail);
-detailBuyBtn.addEventListener("click", () => {
-  const id = detailBuyBtn.dataset.id;
-  closeProductDetail();
-  if (id) {
-    addToCart(id);
-    openCart();
-  }
-});
+if (closeDetailBtn) closeDetailBtn.addEventListener("click", closeProductDetail);
+if (detailOverlay) detailOverlay.addEventListener("click", closeProductDetail);
+if (detailBuyBtn) {
+  detailBuyBtn.addEventListener("click", () => {
+    const id = detailBuyBtn.dataset.id;
+    closeProductDetail();
+    if (id) {
+      addToCart(id);
+      openCart();
+    }
+  });
+}
+
+// Form liên hệ trên trang contact.html
+const contactForm = document.getElementById("contactForm");
+const contactSuccess = document.getElementById("contactSuccess");
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    contactForm.reset();
+    if (contactSuccess) contactSuccess.hidden = false;
+    showToast("Đã ghi nhận tin nhắn tư vấn (demo)!");
+  });
+}
 
 // Nút "Đặt hàng ngay" trên Hero Banner
 if (heroOrderBtn) {
