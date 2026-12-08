@@ -205,8 +205,13 @@ body {
 
 /* Banner */
 .hero-banner {
-  padding: 40px 0 32px;
-  background: linear-gradient(135deg, #FFF7DC 0%, #FFE599 100%);
+  padding: 44px 0 38px;
+  background-image:
+    linear-gradient(135deg, rgba(255, 253, 247, 0.35) 0%, rgba(255, 229, 153, 0.38) 100%),
+    url("hero-mango-orchard.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--border);
 }
 
@@ -225,6 +230,12 @@ body {
 
 .hero-inner.hero-centered .hero-content {
   max-width: 780px;
+  background-color: rgba(255, 253, 247, 0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 193, 7, 0.55);
+  border-radius: 24px;
+  padding: 28px 30px;
+  box-shadow: 0 12px 32px rgba(43, 33, 17, 0.14);
 }
 
 .hero-logo-wrap {
@@ -232,11 +243,12 @@ body {
 }
 
 .hero-logo-img {
-  width: 190px;
-  height: 190px;
+  width: 170px;
+  height: 170px;
   object-fit: cover;
   border-radius: 50%;
-  mix-blend-mode: multiply;
+  border: 3px solid #FFFDF7;
+  box-shadow: 0 8px 22px rgba(46, 125, 50, 0.18);
   display: block;
   margin: 0 auto;
 }
