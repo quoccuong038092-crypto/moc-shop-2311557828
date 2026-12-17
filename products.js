@@ -15,7 +15,7 @@ const PRODUCTS = [
       storage: "Đóng kín khóa zip ngay sau khi mở. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp (ngon hơn khi để ngăn mát tủ lạnh; dùng tốt nhất trong 6 tháng).",
       usage: "Ăn liền khi đi học, đi làm, xem phim hoặc du lịch."
     },
-    price: 95000,
+    price: 45000,
     emoji: "🥭",
     image: "product-nguyen-ban.jpg",
     bgColor: "linear-gradient(135deg, #FFF3CC 0%, #FFC107 100%)"
@@ -35,7 +35,7 @@ const PRODUCTS = [
       storage: "Kéo kín miệng túi zip sau mỗi lần dùng. Để nơi khô thoáng, tránh ẩm và ánh nắng gắt (hạn sử dụng 6 tháng kể từ ngày sản xuất).",
       usage: "Thích hợp nhâm nhi khi cày phim, chơi game, học nhóm hoặc tụ tập bạn bè."
     },
-    price: 105000,
+    price: 55000,
     emoji: "🌶️",
     image: "product-muoi-ot.jpg",
     bgColor: "linear-gradient(135deg, #FFE4C4 0%, #F5A623 100%)"
@@ -55,7 +55,7 @@ const PRODUCTS = [
       storage: "Đóng kín từng túi zip sau khi mở, đặt nơi khô ráo thoáng mát hoặc ngăn mát tủ lạnh để giữ độ dẻo thơm lâu dài.",
       usage: "Phù hợp dùng thử cả 2 vị, chia sẻ cùng bạn bè, đồng nghiệp hoặc làm quà tặng."
     },
-    price: 190000,
+    price: 99000,
     emoji: "🎁",
     image: "product-combo-2-vi.jpg",
     bgColor: "linear-gradient(135deg, #E8F5E9 0%, #FFE082 100%)"

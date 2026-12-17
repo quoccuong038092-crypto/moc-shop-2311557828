@@ -612,7 +612,7 @@ if (comboOfferBtn) {
     if (comboProduct) {
       addToCart(comboProduct.id);
       openCart();
-      showToast("Đã thêm Combo 2 Vị MANGOLI (190.000đ) vào giỏ!");
+      showToast("Đã thêm Combo 2 Vị MANGOLI (99.000đ) vào giỏ!");
     }
   });
 }
