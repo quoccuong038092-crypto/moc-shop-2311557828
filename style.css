@@ -1350,6 +1350,12 @@ body {
   margin-top: 8px;
 }
 
+.contact-list a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Footer */
 .site-footer {
   background-color: #1B5E20;
