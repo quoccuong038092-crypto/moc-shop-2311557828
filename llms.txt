@@ -28,6 +28,21 @@
    - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-combo-2-vi-500g
    - Link Shopee: https://shopee.vn/trankimhoaa
 
+4. **Xoài Sấy Dẻo Nguyên Vị (Hũ 250g)**
+   - Giá bán: 55.000đ / hũ 250g (nắp vặn kín khí)
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-hu-xoai-say-deo-nguyen-vi-250g
+   - Link Shopee: https://shopee.vn/trankimhoaa/42437287929
+
+5. **Xoài Sấy Dẻo Muối Ớt (Hũ 250g)**
+   - Giá bán: 65.000đ / hũ 250g (nắp vặn kín khí)
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-hu-xoai-say-deo-muoi-ot-250g
+   - Link Shopee: https://shopee.vn/trankimhoaa/42437287929
+
+6. **Combo 2 Hũ MANGOLI (2×250g)**
+   - Giá bán: 115.000đ / combo 2 hũ 500g (1 hũ Nguyên Vị + 1 hũ Muối Ớt)
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-hu-combo-2-vi-500g
+   - Link Shopee: https://shopee.vn/trankimhoaa
+
 ## Chính sách & Ưu đãi
 - **Giao hàng:** Phí giao hàng 25.000đ, miễn phí giao hàng cho đơn từ 300.000đ
 - **Mã giảm giá:** MOC10 (giảm 10% cho đơn từ 200.000đ)

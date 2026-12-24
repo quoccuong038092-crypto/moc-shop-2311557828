@@ -156,7 +156,7 @@ function renderProducts() {
           <span class="product-category">${product.category}</span>
           ${
             product.image
-              ? `<img src="${product.image}" alt="${product.name}" class="product-img" width="${product.categorySlug === "combo" ? 800 : 600}" height="${product.categorySlug === "combo" ? 600 : 800}" loading="lazy" decoding="async" />`
+              ? `<img src="${product.image}" alt="${product.name}" class="product-img" width="${product.categorySlug === "combo" ? 800 : 600}" height="${product.id === "mg-hu-combo-2-vi-500g" ? 450 : (product.categorySlug === "combo" ? 600 : 800)}" loading="lazy" decoding="async" />`
               : `<span class="product-emoji" aria-hidden="true">${product.emoji}</span>`
           }
         </a>
@@ -716,7 +716,7 @@ function initProductDetailPage() {
     pdImage.src = product.image;
     pdImage.alt = product.name;
     pdImage.width = product.categorySlug === "combo" ? 800 : 600;
-    pdImage.height = product.categorySlug === "combo" ? 600 : 800;
+    pdImage.height = product.id === "mg-hu-combo-2-vi-500g" ? 450 : (product.categorySlug === "combo" ? 600 : 800);
   }
   if (pdTag) pdTag.textContent = product.category;
   if (pdTitle) pdTitle.textContent = product.name;
