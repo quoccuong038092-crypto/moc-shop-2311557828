@@ -637,6 +637,55 @@ function initProductDetailPage() {
   if (!product) return;
 
   document.title = `${product.name} – MANGOLI | Xoài Sấy Dẻo`;
+  const canonicalUrl = `https://xoaisaymangoli.vercel.app/product-detail.html?id=${encodeURIComponent(product.id)}`;
+  const canonicalLink = document.getElementById("canonicalLink");
+  if (canonicalLink) canonicalLink.href = canonicalUrl;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", `${product.name} giá ${formatVND(product.price)} – ${product.description}`);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute("content", `${product.name} – MANGOLI`);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute("content", product.description);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+  const ogImg = document.querySelector('meta[property="og:image"]');
+  if (ogImg && product.image) ogImg.setAttribute("content", `https://xoaisaymangoli.vercel.app/${product.image}`);
+
+  const jsonLdEl = document.getElementById("productJsonLd");
+  if (jsonLdEl) {
+    const schema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          "name": product.name,
+          "image": [`https://xoaisaymangoli.vercel.app/${product.image}`],
+          "description": product.description,
+          "brand": { "@type": "Brand", "name": "MANGOLI" },
+          "sku": product.id,
+          "countryOfOrigin": "VN",
+          "offers": {
+            "@type": "Offer",
+            "url": canonicalUrl,
+            "priceCurrency": "VND",
+            "price": String(product.price),
+            "availability": "https://schema.org/InStock",
+            "seller": { "@type": "Organization", "name": "MANGOLI" }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xoaisaymangoli.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Sản phẩm", "item": "https://xoaisaymangoli.vercel.app/product.html" },
+            { "@type": "ListItem", "position": 3, "name": product.name, "item": canonicalUrl }
+          ]
+        }
+      ]
+    };
+    jsonLdEl.textContent = JSON.stringify(schema);
+  }
+
   const pdBreadcrumb = document.getElementById("pdBreadcrumb");
   const pdImage = document.getElementById("pdImage");
   const pdTag = document.getElementById("pdTag");

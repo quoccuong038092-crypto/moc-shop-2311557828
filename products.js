@@ -2,7 +2,7 @@
 const PRODUCTS = [
   {
     id: "mg-xoai-say-deo-nguyen-ban-250g",
-    name: "Xoài Sấy Dẻo Nguyên Bản (250g)",
+    name: "Xoài Sấy Dẻo Nguyên Vị (250g)",
     category: "100% Tự Nhiên",
     categorySlug: "nguyen-ban",
     description:
@@ -11,9 +11,9 @@ const PRODUCTS = [
     details: {
       weight: "250g (đóng gói túi zip trong suốt sạch sẽ, tiện lợi)",
       origin: "Vùng trồng xoài chọn lọc • Đặc sản miền Tây Nam Bộ, Việt Nam",
-      ingredients: "100% xoài cát chín tự nhiên chọn lọc, không chất bảo quản, không phẩm màu tổng hợp",
-      storage: "Đóng kín khóa zip ngay sau khi mở. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp (ngon hơn khi để ngăn mát tủ lạnh; dùng tốt nhất trong 6 tháng).",
-      usage: "Ăn liền khi đi học, đi làm, xem phim hoặc du lịch."
+      ingredients: "100% xoài Việt chín tự nhiên chọn lọc, không chất bảo quản, không phẩm màu tổng hợp",
+      storage: "Đóng kín khóa zip ngay sau khi mở. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Hạn sử dụng 6 tháng kể từ ngày sản xuất.",
+      usage: "Dùng trực tiếp sau khi mở bao bì khi đi học, đi làm, xem phim hoặc du lịch."
     },
     price: 45000,
     emoji: "🥭",
@@ -31,9 +31,9 @@ const PRODUCTS = [
     details: {
       weight: "250g (túi zip sạch sẽ, không dính tay)",
       origin: "Xoài kết hợp muối ớt đặc trưng • Đặc sản miền Tây Nam Bộ, Việt Nam",
-      ingredients: "Xoài tươi chọn lọc (92%), muối ớt tự nhiên (ớt bột, muối tinh, đường mía), không chất bảo quản",
-      storage: "Kéo kín miệng túi zip sau mỗi lần dùng. Để nơi khô thoáng, tránh ẩm và ánh nắng gắt (hạn sử dụng 6 tháng kể từ ngày sản xuất).",
-      usage: "Thích hợp nhâm nhi khi cày phim, chơi game, học nhóm hoặc tụ tập bạn bè."
+      ingredients: "Xoài Việt tươi chọn lọc (92%), muối ớt tự nhiên (ớt bột, muối tinh, đường mía), không chất bảo quản",
+      storage: "Kéo kín miệng túi zip sau mỗi lần dùng. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Hạn sử dụng 6 tháng kể từ ngày sản xuất.",
+      usage: "Dùng trực tiếp sau khi mở bao bì khi cày phim, chơi game, học nhóm hoặc tụ tập bạn bè."
     },
     price: 55000,
     emoji: "🌶️",
@@ -46,13 +46,13 @@ const PRODUCTS = [
     category: "Tiết Kiệm • Combo 2 Vị",
     categorySlug: "combo",
     description:
-      "Gồm 1 túi Xoài Sấy Dẻo Nguyên Bản (250g) và 1 túi Xoài Sấy Dẻo Muối Ớt (250g). Thưởng thức trọn vẹn cả 2 vị với giá ưu đãi.",
+      "Gồm 1 túi Xoài Sấy Dẻo Nguyên Vị (250g) và 1 túi Xoài Sấy Dẻo Muối Ớt (250g). Thưởng thức trọn vẹn cả 2 vị với giá ưu đãi.",
     shopeeUrl: "https://shopee.vn/trankimhoaa",
     details: {
-      weight: "500g (2 túi zip × 250g: Nguyên Bản & Muối Ớt)",
+      weight: "500g (2 túi zip × 250g: Nguyên Vị & Muối Ớt)",
       origin: "Vùng trồng xoài chọn lọc • Đặc sản miền Tây Nam Bộ, Việt Nam",
-      ingredients: "1 túi Xoài Sấy Dẻo Nguyên Bản (100% xoài tươi) + 1 túi Xoài Sấy Dẻo Muối Ớt (xoài tươi, muối ớt tự nhiên), không chất bảo quản",
-      storage: "Đóng kín từng túi zip sau khi mở, đặt nơi khô ráo thoáng mát hoặc ngăn mát tủ lạnh để giữ độ dẻo thơm lâu dài.",
+      ingredients: "1 túi Xoài Sấy Dẻo Nguyên Vị (100% xoài Việt) + 1 túi Xoài Sấy Dẻo Muối Ớt (xoài Việt, muối ớt tự nhiên), không chất bảo quản",
+      storage: "Đóng kín từng túi zip sau khi mở, đặt nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp. Hạn sử dụng 6 tháng kể từ ngày sản xuất.",
       usage: "Phù hợp dùng thử cả 2 vị, chia sẻ cùng bạn bè, đồng nghiệp hoặc làm quà tặng."
     },
     price: 99000,

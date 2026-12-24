@@ -1,0 +1,46 @@
+# MANGOLI – Xoài Sấy Dẻo Tự Nhiên
+
+> MANGOLI là thương hiệu đồ ăn vặt trái cây đặc sản miền Tây Nam Bộ, Việt Nam, đặt trụ sở minh họa tại TP. Hồ Chí Minh. Website hoạt động ở chế độ thực hành thương mại điện tử (không bán hàng thật trên giỏ hàng trực tiếp), đồng thời liên kết tới gian hàng Shopee và Fanpage chính thức.
+
+## Thông tin thương hiệu
+- **Tên thương hiệu:** MANGOLI
+- **Slogan:** Dẻo thơm tự nhiên, trọn vị Xoài Việt
+- **Nguồn gốc nguyên liệu:** Xoài tươi chọn lọc từ vùng trồng miền Tây Nam Bộ, Việt Nam
+- **Đặc điểm cốt lõi:** Không chất bảo quản, đóng gói túi zip 250g tiện lợi, hạn sử dụng 6 tháng kể từ ngày sản xuất
+
+## Danh mục sản phẩm chính thức
+1. **Xoài Sấy Dẻo Nguyên Vị (250g)**
+   - Giá bán: 45.000đ / túi 250g
+   - Thành phần: 100% xoài Việt chín tự nhiên chọn lọc, không chất bảo quản, không phẩm màu tổng hợp
+   - Hương vị: Chua nhẹ, ngọt thanh, mềm dẻo
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-xoai-say-deo-nguyen-ban-250g
+   - Link Shopee: https://shopee.vn/trankimhoaa/42437287929
+
+2. **Xoài Sấy Dẻo Muối Ớt (250g)**
+   - Giá bán: 55.000đ / túi 250g
+   - Thành phần: Xoài tươi chọn lọc (92%), muối ớt tự nhiên (ớt bột, muối tinh, đường mía), không chất bảo quản
+   - Hương vị: Chua ngọt hòa quyện mặn cay đậm đà, không dính tay
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-xoai-say-deo-muoi-ot-250g
+   - Link Shopee: https://shopee.vn/trankimhoaa/42437287929
+
+3. **Combo 2 Vị MANGOLI (2×250g)**
+   - Giá bán: 99.000đ / combo 500g (1 túi Nguyên Vị 250g + 1 túi Muối Ớt 250g)
+   - URL chi tiết: https://xoaisaymangoli.vercel.app/product-detail.html?id=mg-combo-2-vi-500g
+   - Link Shopee: https://shopee.vn/trankimhoaa
+
+## Chính sách & Ưu đãi
+- **Giao hàng:** Phí giao hàng 25.000đ, miễn phí giao hàng cho đơn từ 300.000đ
+- **Mã giảm giá:** MOC10 (giảm 10% cho đơn từ 200.000đ)
+- **Thanh toán:** Thanh toán khi nhận hàng (COD)
+- **Đổi trả:** Hỗ trợ đổi trả trong 7 ngày nếu sản phẩm có lỗi bao bì hoặc chất lượng
+
+## Các trang chính
+- Trang chủ: https://xoaisaymangoli.vercel.app/
+- Giới thiệu thương hiệu: https://xoaisaymangoli.vercel.app/about.html
+- Danh mục sản phẩm: https://xoaisaymangoli.vercel.app/product.html
+- Blog kiến thức & hướng dẫn: https://xoaisaymangoli.vercel.app/blog.html
+- Liên hệ: https://xoaisaymangoli.vercel.app/contact.html
+
+## Kênh chính thức
+- Shopee: https://shopee.vn/trankimhoaa
+- Fanpage Facebook: https://www.facebook.com/profile.php?id=61597639526520
