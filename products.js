@@ -9,7 +9,7 @@ const PRODUCTS = [
       "Vị chua nhẹ, ngọt thanh, mềm dẻo giữ trọn vị xoài tươi. Phù hợp dân văn phòng, người yêu lối sống Healthy.",
     shopeeUrl: "https://shopee.vn/trankimhoaa/42437287929",
     details: {
-      weight: "250g (đóng gói túi zip giấy kraft có cửa sổ trong suốt, tiện lợi)",
+      weight: "250g (đóng gói túi zip trong suốt sạch sẽ, tiện lợi)",
       origin: "Vùng trồng xoài chọn lọc • Đặc sản miền Tây Nam Bộ, Việt Nam",
       ingredients: "100% xoài cát chín tự nhiên chọn lọc, không chất bảo quản, không phẩm màu tổng hợp",
       storage: "Đóng kín khóa zip ngay sau khi mở. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp (ngon hơn khi để ngăn mát tủ lạnh; dùng tốt nhất trong 6 tháng).",
