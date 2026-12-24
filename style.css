@@ -32,7 +32,9 @@ body {
 }
 
 .container {
-  width: min(1140px, 92%);
+  width: 100%;
+  max-width: 100%;
+  padding-inline: clamp(16px, 3vw, 48px);
   margin: 0 auto;
 }
 
@@ -232,9 +234,12 @@ body {
   width: 100%;
 }
 
-/* Banner */
+/* Banner Fullscreen */
 .hero-banner {
-  padding: 44px 0 38px;
+  min-height: calc(100vh - 110px);
+  padding: 48px 0;
+  display: flex;
+  align-items: center;
   background-image: url("hero-mango-orchard.jpg");
   background-size: cover;
   background-position: center;
@@ -1787,6 +1792,13 @@ body {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding-inline: 14px;
+  }
+  .hero-banner {
+    min-height: auto;
+    padding: 28px 0;
+  }
   .hero-inner {
     grid-template-columns: 1fr;
   }
