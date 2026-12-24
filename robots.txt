@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xoaisaymangoli.vercel.app/sitemap.xml
