@@ -1863,10 +1863,10 @@ body {
     gap: 2px;
   }
   .blog-articles-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .faq-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1887,6 +1887,7 @@ body {
 }
 
 .faq-item {
+  min-width: 0;
   background-color: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1944,6 +1945,7 @@ body {
 }
 
 .blog-full-card {
+  min-width: 0;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -2011,13 +2013,16 @@ body {
 
 .compare-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 10px;
   border: 1px solid var(--border);
 }
 
 .compare-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   font-size: 0.9rem;
   background-color: #FFFFFF;
@@ -2045,6 +2050,6 @@ body {
 @media (max-width: 900px) {
   .blog-articles-grid,
   .faq-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
