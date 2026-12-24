@@ -4,6 +4,8 @@
 
 const SHEET_STORAGE_KEY = "mangoli_google_sheet_config_v1";
 const TARGETS_STORAGE_KEY = "mangoli_kpi_targets_v1";
+const DEFAULT_GOOGLE_SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/1MZcnT3jnA9jfNoBmfGEQtM7KNNHxhhk3/edit?gid=1152593458#gid=1152593458";
 
 // Dữ liệu gốc mẫu (theo chuẩn cột nhóm nhập vào Google Sheet)
 const DEMO_RAW_ROWS = [
@@ -340,17 +342,24 @@ function mapCsvToRows(csvText) {
   const parsed = [];
   for (let i = headerRowIdx + 1; i < matrix.length; i++) {
     const r = matrix[i];
-    const ky = (r[colIndex.ky] || "").trim();
-    if (!ky) continue;
+    let ky = (r[colIndex.ky] || "").trim();
+
+    const getNum = (k) => (colIndex[k] >= 0 ? parseNumber(r[colIndex[k]]) : 0);
+    const getStr = (k, fallback = "") => (colIndex[k] >= 0 && r[colIndex[k]] ? r[colIndex[k]] : fallback);
+
+    const hasNumericData =
+      getNum("visitors") > 0 || getNum("don_hang") > 0 || getNum("doanh_thu") > 0 || getNum("followers") > 0;
+    if (!ky) {
+      if (!hasNumericData) continue;
+      const loaiFallback = getStr("loai_ky", "Kỳ");
+      ky = `${loaiFallback} ${parsed.length + 1}`;
+    }
 
     const kyNorm = normalizeHeader(ky);
     // Dừng nếu gặp dòng Tổng cộng hoặc tiêu đề bảng phụ bên dưới
     if (kyNorm.startsWith("tong_cong") || kyNorm.startsWith("bang_tong_hop") || kyNorm === "stt") {
       break;
     }
-
-    const getNum = (k) => (colIndex[k] >= 0 ? parseNumber(r[colIndex[k]]) : 0);
-    const getStr = (k, fallback = "") => (colIndex[k] >= 0 && r[colIndex[k]] ? r[colIndex[k]] : fallback);
 
     const phiSanGop = getNum("phi_san_thue_gop");
     const shipBaoBiGop = getNum("phi_ship_bao_bi_gop");
@@ -1176,12 +1185,12 @@ window.addEventListener("DOMContentLoaded", () => {
   } else {
     try {
       const saved = JSON.parse(localStorage.getItem(SHEET_STORAGE_KEY) || "null");
-      if (saved && saved.urlOrId) {
-        sheetUrlInput.value = saved.urlOrId;
-        if (saved.sheetName) sheetNameInput.value = saved.sheetName;
-        fetchFromGoogleSheet(saved.urlOrId, saved.sheetName).catch(() => updateDashboard());
-        return;
-      }
+      const targetSheet = (saved && saved.urlOrId) ? saved.urlOrId : DEFAULT_GOOGLE_SHEET_URL;
+      const targetTab = (saved && saved.sheetName) ? saved.sheetName : sheetNameInput.value;
+      sheetUrlInput.value = targetSheet;
+      sheetNameInput.value = targetTab;
+      fetchFromGoogleSheet(targetSheet, targetTab).catch(() => updateDashboard());
+      return;
     } catch {
       // bỏ qua lỗi localStorage
     }
