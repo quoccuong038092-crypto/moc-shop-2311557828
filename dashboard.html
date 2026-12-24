@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard động theo dõi KPI, xu hướng bán hàng, cơ cấu chi phí, lãi mỗi đơn và tỷ lệ hủy/hoàn MANGOLI kết nối trực tiếp Google Sheet." />
+  <link rel="canonical" href="https://xoaisaymangoli.vercel.app/dashboard.html" />
+  <title>Dashboard KPI &amp; Lợi Nhuận – MANGOLI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="practice-bar" role="status">
+    <span>📊 MANGOLI Analytics Dashboard • Tự động đọc Google Sheet, tính KPI &amp; vẽ biểu đồ</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Trang chủ MANGOLI">
+        <img src="logo-mangoli.jpg" alt="Logo MANGOLI" class="logo-img" width="48" height="48" />
+        <span class="logo-text">MANGOLI</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Home</a>
+        <a href="product.html">Sản phẩm</a>
+        <a href="blog.html">Blog</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="contact.html">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="downloadTemplateBtn" class="btn btn-outline nav-cta-btn">📥 Tải mẫu Sheet (.csv)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="container">
+      <!-- Thanh kết nối Google Sheet -->
+      <section class="dash-connect-card" aria-label="Kết nối Google Sheet">
+        <div class="dash-connect-head">
+          <div>
+            <h1>Dashboard KPI &amp; Lãi Đơn Hàng MANGOLI</h1>
+            <p class="dash-subtitle">
+              Nhóm chỉ cần nhập dữ liệu gốc (Followers, Visitors, Views, Đơn hàng, Doanh thu, Giá vốn, Chi phí, Đơn hủy/hoàn) vào Google Sheet — hệ thống tự tính toán và vẽ lại toàn bộ biểu đồ.
+            </p>
+          </div>
+          <span id="dataSourceBadge" class="source-badge source-badge--demo">Đang dùng: Dữ liệu mẫu MANGOLI</span>
+        </div>
+
+        <form id="sheetForm" class="sheet-form">
+          <div class="sheet-input-wrap">
+            <label for="sheetUrlInput">Link Google Sheet hoặc Sheet ID (bật quyền <em>Ai có liên kết đều xem được</em> hoặc <em>Xuất bản lên web CSV</em>):</label>
+            <div class="sheet-input-row">
+              <input
+                type="text"
+                id="sheetUrlInput"
+                placeholder="Dán link Google Sheet (VD: https://docs.google.com/spreadsheets/d/.../edit) hoặc Sheet ID"
+              />
+              <button type="submit" id="connectSheetBtn" class="btn btn-primary">🔄 Tải dữ liệu Sheet</button>
+              <button type="button" id="useDemoBtn" class="btn btn-outline">Dùng dữ liệu mẫu</button>
+            </div>
+          </div>
+
+          <div class="dash-filters">
+            <div class="filter-item">
+              <label for="sheetNameInput">Tên tab Sheet dữ liệu gốc:</label>
+              <input type="text" id="sheetNameInput" value="Du_Lieu_Goc" placeholder="Du_Lieu_Goc" />
+            </div>
+            <div class="filter-item">
+              <label for="periodFilter">Lọc theo kỳ:</label>
+              <select id="periodFilter">
+                <option value="all">Tất cả (Ngày &amp; Tuần)</option>
+                <option value="Tuần">Chỉ theo Tuần</option>
+                <option value="Ngày">Chỉ theo Ngày</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <p id="sheetStatusMsg" class="sheet-status" role="status" aria-live="polite"></p>
+
+        <details class="sheet-guide">
+          <summary>📖 Hướng dẫn 3 bước để nhóm nhập dữ liệu Google Sheet (không cần công thức)</summary>
+          <ol>
+            <li>Bấm nút <strong>“📥 Tải mẫu Sheet (.csv)”</strong> ở góc trên để tải file mẫu gồm đúng tên các cột gốc.</li>
+            <li>Mở <strong>Google Sheets</strong> → tạo bảng tính mới → <strong>Tệp → Nhập → Tải lên</strong> file CSV vừa tải, đổi tên tab thành <code>Du_Lieu_Goc</code> (hoặc giữ nguyên tên tab mặc định nếu chỉ có 1 tab).</li>
+            <li>Bấm <strong>Chia sẻ → Bất kỳ ai có đường liên kết → Người xem</strong>, sao chép link dán vào ô phía trên rồi bấm <strong>“Tải dữ liệu Sheet”</strong>. (Có thể thêm tham số <code>?sheet=SHEET_ID</code> vào cuối URL để chia sẻ dashboard đã gắn sẵn Sheet).</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- Thẻ tổng hợp KPI & So sánh mục tiêu -->
+      <section class="dash-kpi-grid" id="kpiCards" aria-label="Chỉ số KPI tổng hợp"></section>
+
+      <!-- Khu vực biểu đồ -->
+      <section class="dash-charts-grid" aria-label="Biểu đồ phân tích">
+        <!-- 1. Xu hướng KPI theo thời gian -->
+        <article class="chart-card chart-card--wide">
+          <div class="chart-card-head">
+            <div>
+              <h2>1. Xu hướng các KPI theo thời gian</h2>
+              <p>Theo dõi biến động Traffic (Visitors, Views, Followers), Đơn hàng, Doanh thu &amp; Tỷ lệ chuyển đổi.</p>
+            </div>
+            <div class="metric-toggle-group" id="trendMetricToggle">
+              <button type="button" class="metric-chip active" data-mode="revenue_orders">Doanh thu &amp; Đơn hàng</button>
+              <button type="button" class="metric-chip" data-mode="traffic">Visitors, Views &amp; Followers</button>
+              <button type="button" class="metric-chip" data-mode="rates">Tỷ lệ chuyển đổi &amp; Hủy/Hoàn (%)</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </article>
+
+        <!-- 2. So sánh với mức KPI mục tiêu -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h2>2. So sánh Thực tế vs KPI Mục tiêu</h2>
+              <p>Tỷ lệ hoàn thành (%) so với mức KPI mục tiêu của nhóm (có thể chỉnh mục tiêu bên dưới).</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="targetChart"></canvas>
+          </div>
+        </article>
+
+        <!-- 3. Cơ cấu chi phí -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h2>3. Cơ cấu chi phí toàn kỳ</h2>
+              <p>Phân bổ Giá vốn, Phí sàn (4 loại), Thuế, Vận chuyển shop chịu, Bao bì &amp; Khuyến mãi.</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="costStructureChart"></canvas>
+          </div>
+        </article>
+
+        <!-- 4. Lãi mỗi đơn (Unit Economics) -->
+        <article class="chart-card chart-card--wide">
+          <div class="chart-card-head">
+            <div>
+              <h2>4. Phân tích Lãi mỗi đơn (Unit Economics)</h2>
+              <p>Giá bán bình quân trừ Giá vốn, Phí sàn (cố định, xử lý GD, dịch vụ, hạ tầng), Thuế sàn khấu trừ, Vận chuyển shop chịu, Bao bì &amp; Khuyến mãi.</p>
+            </div>
+            <div id="unitProfitBadge" class="unit-profit-pill">Lãi/đơn: 0đ</div>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-wrap--tall">
+            <canvas id="unitEconomicsChart"></canvas>
+          </div>
+          <div id="unitBreakdownGrid" class="unit-breakdown-grid"></div>
+        </article>
+
+        <!-- 5. Tỷ lệ đơn hủy/hoàn & Nguyên nhân -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h2>5a. Xu hướng Tỷ lệ Đơn hủy/hoàn (%)</h2>
+              <p>Số đơn hủy/hoàn và tỷ lệ % theo từng kỳ so với ngưỡng mục tiêu.</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="cancelTrendChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h2>5b. Nguyên nhân Đơn hủy/hoàn</h2>
+              <p>Tổng hợp tự động từ cột nguyên nhân trong Google Sheet.</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="cancelReasonChart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Cấu hình mức KPI Mục tiêu -->
+      <section class="dash-target-panel" aria-label="Thiết lập mức KPI mục tiêu">
+        <div class="chart-card-head">
+          <div>
+            <h2>Thiết lập mức KPI Mục tiêu (toàn kỳ đang lọc)</h2>
+            <p>Thay đổi mức mục tiêu để Dashboard tự tính lại % đạt mục tiêu và cập nhật biểu đồ so sánh ngay lập tức.</p>
+          </div>
+          <button type="button" id="resetTargetsBtn" class="btn btn-outline">Khôi phục mục tiêu mặc định</button>
+        </div>
+        <div id="targetsFormGrid" class="targets-grid"></div>
+      </section>
+
+      <!-- Bảng dữ liệu chi tiết đã tính tự động -->
+      <section class="dash-table-card" aria-label="Bảng dữ liệu chi tiết">
+        <div class="chart-card-head">
+          <div>
+            <h2>Bảng dữ liệu chi tiết (Tự động tính từ dữ liệu gốc)</h2>
+            <p>Mọi cột Tỷ lệ chuyển đổi, Tổng phí sàn, Tổng chi phí, Lãi mỗi đơn và Tỷ lệ hủy/hoàn đều được tính tự động.</p>
+          </div>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Kỳ</th>
+                <th>Loại</th>
+                <th>Followers</th>
+                <th>Visitors</th>
+                <th>Views</th>
+                <th>Đơn hàng</th>
+                <th>CVR (%)</th>
+                <th>Doanh thu</th>
+                <th>Giá vốn</th>
+                <th>Phí sàn (4 loại)</th>
+                <th>Thuế sàn</th>
+                <th>VC + Bao bì + KM</th>
+                <th>Lãi/đơn</th>
+                <th>Hủy/Hoàn</th>
+                <th>Tỷ lệ hủy (%)</th>
+                <th>Nguyên nhân</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <img src="logo-mangoli.jpg" alt="Logo MANGOLI" class="footer-logo-img" width="64" height="64" loading="lazy" decoding="async" />
+        <div class="footer-brand">
+          <p><strong>MANGOLI – KPI &amp; Unit Economics Dashboard</strong> | Đặc sản miền Tây Nam Bộ, Việt Nam</p>
+          <p class="footer-sub">Tự động đồng bộ Google Sheet • Tính toán &amp; Trực quan hóa thời gian thực</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="index.html">Trang chủ MANGOLI</a>
+          <a href="product.html">Sản phẩm</a>
+          <a href="https://shopee.vn/trankimhoaa" target="_blank" rel="noopener noreferrer">Shopee</a>
+        </div>
+        <p class="footer-note">Website thực hành – không bán hàng thật</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
