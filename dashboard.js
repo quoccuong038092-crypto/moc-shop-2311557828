@@ -214,7 +214,14 @@ function formatNum(n) {
 function parseNumber(val) {
   if (typeof val === "number") return Number.isFinite(val) ? val : 0;
   if (!val) return 0;
-  const cleaned = String(val).replace(/[^\d.-]/g, "");
+  let s = String(val).trim();
+  // Xử lý định dạng số kiểu Việt Nam (VD: 1.500.000 hoặc 12,5%)
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?%?$/.test(s)) {
+    s = s.replace(/\./g, "").replace(",", ".");
+  } else {
+    s = s.replace(/,/g, "");
+  }
+  const cleaned = s.replace(/[^\d.-]/g, "");
   const num = Number(cleaned);
   return Number.isFinite(num) ? num : 0;
 }
@@ -285,46 +292,69 @@ function mapCsvToRows(csvText) {
   const matrix = parseCSV(csvText);
   if (matrix.length < 2) throw new Error("Google Sheet chưa có dữ liệu (cần ít nhất 1 dòng tiêu đề và 1 dòng số liệu).");
 
-  const headers = matrix[0].map(normalizeHeader);
   const aliasMap = {
-    ky: ["ky", "thoi_gian", "ngay_tuan", "period", "date", "week"],
+    ky: ["ky", "tuan_ngay", "ngay_tuan", "thoi_gian", "period", "date", "week"],
     loai_ky: ["loai_ky", "loai", "type", "granularity"],
     followers: ["followers", "follower", "nguoi_theo_doi"],
     visitors: ["visitors", "visitor", "luot_truy_cap", "khach_truy_cap"],
     views: ["views", "view", "luot_xem"],
-    don_hang: ["don_hang", "so_don", "orders", "order"],
-    doanh_thu: ["doanh_thu", "revenue", "gmv"],
-    gia_von: ["gia_von", "cogs", "von_hang"],
+    don_hang: ["don_hang", "don_thanh_cong", "so_don", "orders", "order"],
+    doanh_thu: ["doanh_thu", "doanh_thu_d", "revenue", "gmv"],
+    gia_von: ["gia_von", "gia_von_d", "cogs", "von_hang"],
     phi_co_dinh: ["phi_co_dinh", "fixed_fee"],
     phi_xu_ly_giao_dich: ["phi_xu_ly_giao_dich", "phi_giao_dich", "transaction_fee", "payment_fee"],
     phi_dich_vu: ["phi_dich_vu", "service_fee"],
     phi_ha_tang: ["phi_ha_tang", "infrastructure_fee"],
+    phi_san_thue_gop: ["phi_san_thue_d", "phi_san_thue"],
     thue_san_khau_tru: ["thue_san_khau_tru", "thue_san", "tax"],
     phi_van_chuyen_shop: ["phi_van_chuyen_shop", "phi_van_chuyen", "shipping_shop", "freeship_shop"],
+    phi_ship_bao_bi_gop: ["phi_ship_bao_bi_d", "phi_ship_bao_bi"],
     bao_bi: ["bao_bi", "dong_goi", "packaging"],
     khuyen_mai: ["khuyen_mai", "voucher", "promotion"],
-    chi_phi_khac: ["chi_phi_khac", "chi_phi", "other_cost"],
+    ads_khuyen_mai_gop: ["ads_khuyen_mai_d", "ads_khuyen_mai"],
+    chi_phi_khac: ["chi_phi_khac", "chi_phi_khac_d", "chi_phi", "other_cost"],
     don_huy_hoan: ["don_huy_hoan", "huy_hoan", "cancelled_returned", "cancel_orders"],
-    nguyen_nhan_huy_hoan: ["nguyen_nhan_huy_hoan", "nguyen_nhan", "ly_do_huy", "reason"]
+    nguyen_nhan_huy_hoan: ["nguyen_nhan_huy_hoan", "ly_do_huy_hoan", "nguyen_nhan", "ly_do_huy", "reason"]
   };
 
-  const colIndex = {};
-  for (const [key, aliases] of Object.entries(aliasMap)) {
-    colIndex[key] = headers.findIndex((h) => aliases.includes(h));
+  // Tự động tìm dòng tiêu đề thực tế (bỏ qua các dòng tiêu đề gộp/ghi chú phía trên)
+  let headerRowIdx = -1;
+  let colIndex = {};
+  for (let rIdx = 0; rIdx < Math.min(matrix.length, 15); rIdx++) {
+    const normalized = matrix[rIdx].map(normalizeHeader);
+    const candidate = {};
+    for (const [key, aliases] of Object.entries(aliasMap)) {
+      candidate[key] = normalized.findIndex((h) => aliases.includes(h) || aliases.some((a) => h.endsWith("_" + a)));
+    }
+    if (candidate.ky >= 0 && candidate.don_hang >= 0 && candidate.doanh_thu >= 0) {
+      headerRowIdx = rIdx;
+      colIndex = candidate;
+      break;
+    }
   }
 
-  if (colIndex.ky === -1 || colIndex.don_hang === -1 || colIndex.doanh_thu === -1) {
-    throw new Error("Không tìm thấy các cột bắt buộc (ky, don_hang, doanh_thu). Hãy dùng file mẫu CSV để nhập đúng tên cột.");
+  if (headerRowIdx === -1) {
+    throw new Error("Không tìm thấy các cột bắt buộc (Tuần / Ngày hoặc ky, Đơn Thành Công / don_hang, Doanh Thu / doanh_thu).");
   }
 
   const parsed = [];
-  for (let i = 1; i < matrix.length; i++) {
+  for (let i = headerRowIdx + 1; i < matrix.length; i++) {
     const r = matrix[i];
-    const ky = r[colIndex.ky];
+    const ky = (r[colIndex.ky] || "").trim();
     if (!ky) continue;
+
+    const kyNorm = normalizeHeader(ky);
+    // Dừng nếu gặp dòng Tổng cộng hoặc tiêu đề bảng phụ bên dưới
+    if (kyNorm.startsWith("tong_cong") || kyNorm.startsWith("bang_tong_hop") || kyNorm === "stt") {
+      break;
+    }
 
     const getNum = (k) => (colIndex[k] >= 0 ? parseNumber(r[colIndex[k]]) : 0);
     const getStr = (k, fallback = "") => (colIndex[k] >= 0 && r[colIndex[k]] ? r[colIndex[k]] : fallback);
+
+    const phiSanGop = getNum("phi_san_thue_gop");
+    const shipBaoBiGop = getNum("phi_ship_bao_bi_gop");
+    const adsKmGop = getNum("ads_khuyen_mai_gop");
 
     parsed.push({
       ky,
@@ -335,14 +365,14 @@ function mapCsvToRows(csvText) {
       don_hang: getNum("don_hang"),
       doanh_thu: getNum("doanh_thu"),
       gia_von: getNum("gia_von"),
-      phi_co_dinh: getNum("phi_co_dinh"),
+      phi_co_dinh: colIndex.phi_co_dinh >= 0 ? getNum("phi_co_dinh") : phiSanGop,
       phi_xu_ly_giao_dich: getNum("phi_xu_ly_giao_dich"),
       phi_dich_vu: getNum("phi_dich_vu"),
       phi_ha_tang: getNum("phi_ha_tang"),
       thue_san_khau_tru: getNum("thue_san_khau_tru"),
-      phi_van_chuyen_shop: getNum("phi_van_chuyen_shop"),
+      phi_van_chuyen_shop: colIndex.phi_van_chuyen_shop >= 0 ? getNum("phi_van_chuyen_shop") : shipBaoBiGop,
       bao_bi: getNum("bao_bi"),
-      khuyen_mai: getNum("khuyen_mai"),
+      khuyen_mai: colIndex.khuyen_mai >= 0 ? getNum("khuyen_mai") : adsKmGop,
       chi_phi_khac: getNum("chi_phi_khac"),
       don_huy_hoan: getNum("don_huy_hoan"),
       nguyen_nhan_huy_hoan: getStr("nguyen_nhan_huy_hoan", "")
@@ -355,13 +385,18 @@ function buildGoogleSheetCsvUrl(input, sheetName) {
   const trimmed = String(input || "").trim();
   if (!trimmed) return "";
 
-  if (trimmed.includes("output=csv") || trimmed.includes("tqx=out:csv")) {
+  if (trimmed.includes("output=csv") || trimmed.includes("tqx=out:csv") || trimmed.includes("format=csv")) {
     return trimmed;
   }
 
   const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
   const sheetId = match ? match[1] : /^[a-zA-Z0-9-_]{20,}$/.test(trimmed) ? trimmed : "";
   if (!sheetId) return "";
+
+  const gidMatch = trimmed.match(/[?#&]gid=(\d+)/);
+  if (gidMatch) {
+    return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gidMatch[1]}`;
+  }
 
   const tabParam = sheetName ? `&sheet=${encodeURIComponent(sheetName.trim())}` : "";
   return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv${tabParam}`;
