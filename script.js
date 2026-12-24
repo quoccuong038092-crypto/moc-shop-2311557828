@@ -1,11 +1,3 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
 // Cấu hình Firebase Web App (project: moc-shop-2311557828)
 const firebaseConfig = {
   apiKey: "AIzaSyBQI7qbq5MaVmeIQ-X20RhX32QP5fRF4zs",
@@ -16,8 +8,26 @@ const firebaseConfig = {
   appId: "1:796166456275:web:bba8dd167ebe8ad7de6526"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
-const db = getFirestore(firebaseApp);
+let firestoreClientPromise = null;
+
+// Chỉ tải Firebase SDK khi người dùng thực sự bấm đặt hàng để tối ưu tốc độ tải trang
+async function getFirestoreClient() {
+  if (!firestoreClientPromise) {
+    firestoreClientPromise = Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js")
+    ]).then(([appMod, fsMod]) => {
+      const app = appMod.initializeApp(firebaseConfig);
+      return {
+        db: fsMod.getFirestore(app),
+        collection: fsMod.collection,
+        addDoc: fsMod.addDoc,
+        serverTimestamp: fsMod.serverTimestamp
+      };
+    });
+  }
+  return firestoreClientPromise;
+}
 
 // Khóa lưu giỏ hàng trong localStorage
 const CART_STORAGE_KEY = "moc_cafe_cart_v1";
@@ -531,6 +541,7 @@ checkoutForm.addEventListener("submit", async (e) => {
   submitBtn.textContent = "Đang gửi đơn hàng...";
 
   try {
+    const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
     await addDoc(collection(db, "donhang"), {
       orderCode,
       customerName: name,
